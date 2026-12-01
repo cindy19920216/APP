@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-01",
+    "charts": [
+      {
+        "title": "S&P 500 Index and Technical Score",
+        "titleKo": null,
+        "desc": "The S&P 500’s technical reading jumped to 42.26 last week as retail investors bought the dip. Further gains are possible, but investors should use the strength to rebalance risk.",
+        "descKo": null,
+        "date": "2026-12-01",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-index-and-technical-score/",
+        "image": "/isabelnet-charts/2026-12-01/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Dow Industrials Four-Year Presidential Cycle",
+        "titleKo": null,
+        "desc": "Bullshaveanotherreasonforoptimismin2027:theDowhastendedtoperformbetterinpre-electionyearsunderdividedgovernment.",
+        "descKo": null,
+        "date": "2026-12-01",
+        "sourceUrl": "https://www.isabelnet.com/returns-sp-500-four-year-presidential-cycle/",
+        "image": "/isabelnet-charts/2026-12-01/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Different Market Sentiment Indicators",
+        "titleKo": null,
+        "desc": "Most sentiment indicators show investors sticking with safer bets, but that doesn’t mean they’re bracing for a downturn.",
+        "descKo": null,
+        "date": "2026-12-01",
+        "sourceUrl": "https://www.isabelnet.com/different-market-sentiment-indicators/",
+        "image": "/isabelnet-charts/2026-12-01/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Insider Transactions Ratio",
+        "titleKo": null,
+        "desc": "Corporate insiders are buying again, pushing the Insider Transactions Ratio into bullish territory and adding momentum to the rally.",
+        "descKo": null,
+        "date": "2026-12-01",
+        "sourceUrl": "https://www.isabelnet.com/insider-transactions-ratio/",
+        "image": "/isabelnet-charts/2026-12-01/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Nasdaq 100 CME Futures, Net Non-Commercial Positioning",
+        "titleKo": null,
+        "desc": "Leveraged investors have cut Nasdaq futures positions sharply, turning net short. That shift could be a contrarian bullish signal.",
+        "descKo": null,
+        "date": "2026-12-01",
+        "sourceUrl": "https://www.isabelnet.com/hedge-fund-gross-net-exposure-leverage/",
+        "image": "/isabelnet-charts/2026-12-01/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-11-28",
     "charts": [
       {
@@ -710,61 +765,6 @@
         "date": "2026-11-10",
         "sourceUrl": "https://www.isabelnet.com/valuation-sp-500-ntm-p-e/",
         "image": "/isabelnet-charts/2026-11-11/5.png",
-        "credit": "Source: ISABELNET"
-      }
-    ]
-  },
-  {
-    "runDate": "2026-11-10",
-    "charts": [
-      {
-        "title": "Investor Sentiment – U.S. Market Greed/Fear Index",
-        "titleKo": "투자자 심리 – 미국 시장 공포·탐욕 지수",
-        "desc": "At 54.89, the Greed and Fear Index is neutral despite last week’s sharp sell-off. But short-term oversold conditions could set the stage for a relief bounce.",
-        "descKo": "지난주 급격한 매도세에도 불구하고 공포·탐욕 지수는 54.89로 중립 수준을 유지하고 있다. 다만 단기 과매도 국면이 기술적 반등의 발판이 될 수 있다는 분석이 나온다.",
-        "date": "2026-11-09",
-        "sourceUrl": "https://www.isabelnet.com/investor-sentiment-u-s-market-greed-fear-index/",
-        "image": "/isabelnet-charts/2026-11-10/1.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "S&P 500 Price Target for 2026 and 2027",
-        "titleKo": "2026년 및 2027년 S&P 500 가격 전망",
-        "desc": "Last week’s sharp sell-off hasn’t shaken Goldman Sachs’ S&P 500 outlook. The bank still sees the index at 8,000 by year-end and 8,700 over the next 12 months, with earnings growth, not multiple expansion, pushing the market higher.",
-        "descKo": "지난주 급락장에도 골드만삭스의 S&P 500 전망은 흔들림이 없다. 골드만삭스는 멀티플 확장보다는 실적 성장이 시장 상승을 견인할 것으로 보며, 연말 8,000포인트, 향후 12개월 내 8,700포인트 도달 전망을 유지했다.",
-        "date": "2026-11-09",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-year-end-target/",
-        "image": "/isabelnet-charts/2026-11-10/2.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Consolidated Equity Positioning",
-        "titleKo": "통합 주식 포지셔닝 현황",
-        "desc": "Consolidated equity positioning is now underweight, plunging from the 44th to the 20th percentile. It’s one of the steepest weekly declines on record.",
-        "descKo": "통합 주식 포지셔닝이 44백분위수에서 20백분위수로 급락하며 비중 축소(underweight) 구간으로 진입했다. 이는 역대 가장 가파른 주간 하락폭 중 하나다.",
-        "date": "2026-11-09",
-        "sourceUrl": "https://www.isabelnet.com/consolidated-equity-positioning-2/",
-        "image": "/isabelnet-charts/2026-11-10/3.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Forecast of Gold Prices",
-        "titleKo": "금 가격 전망",
-        "desc": "GoldmanSachshaslowereditsyear-endgoldforecastto$4,150from$4,650anditsend-2027targetto$4,800from$5,400,asahawkishFedandcoolingspeculativedemandputthenear-termoutlookunderpressure.",
-        "descKo": "골드만삭스는 미 연준의 매파적 기조와 투기적 수요 둔화로 단기 전망이 압박을 받음에 따라 연말 금 가격 전망치를 기존 4,650달러에서 4,150달러로, 2027년 말 목표치를 5,400달러에서 4,800달러로 하향 조정했다.",
-        "date": "2026-11-09",
-        "sourceUrl": "https://www.isabelnet.com/total-etf-holdings-of-gold/",
-        "image": "/isabelnet-charts/2026-11-10/4.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "S&P 500 Weekly Announced Buybacks",
-        "titleKo": "S&P 500 주간 자사주 매입 발표",
-        "desc": "S&P 500 buyback announcements have rebounded sharply over the past three months. Corporate America’s appetite for repurchases remains strong, providing ongoing support for stocks.",
-        "descKo": "S&P 500 기업들의 자사주 매입 발표가 최근 3개월간 급격히 반등했다. 미국 기업들의 자사주 매입 수요가 여전히 견조하며, 이는 증시에 지속적인 지지 요인이 되고 있다.",
-        "date": "2026-11-09",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-weekly-announced-buybacks/",
-        "image": "/isabelnet-charts/2026-11-10/5.png",
         "credit": "Source: ISABELNET"
       }
     ]
