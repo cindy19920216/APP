@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-03",
+    "charts": [
+      {
+        "title": "S&P 500 Earnings Growth, Year over Year, by Quarter",
+        "titleKo": null,
+        "desc": "S&P 500 earnings growth is expected to cool from 32.9% in Q3 2026 to just 3.6% in Q2 2027. But markets don’t crash on forecasts already priced in. The bear case needs something worse: analysts cutting forecasts.",
+        "descKo": null,
+        "date": "2026-12-02",
+        "sourceUrl": "https://www.isabelnet.com/earnings-sp-500-yoy-operating-eps-growth/",
+        "image": "/isabelnet-charts/2026-12-03/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Monthly Price Returns When September, October, and November Were All Down",
+        "titleKo": null,
+        "desc": "Since 1950, every time the S&P 500 has fallen in September, October, and November, December ended higher. It’s happened six times and the average December gain was 3.9%, giving bulls a reason for optimism.",
+        "descKo": null,
+        "date": "2026-12-02",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-monthly-price-returns-when-september-october-and-november-were-all-down/",
+        "image": "/isabelnet-charts/2026-12-03/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "ISM Manufacturing Index vs. S&P 500 Index",
+        "titleKo": null,
+        "desc": "U.S. factory activity expanded in November. The ISM Manufacturing Index came in at 55.4, beating expectations of 55.0 and notching an eleventh straight month of expansion. The sector remains on solid ground. The chart shows the correlation between the U.S. ISM Manufacturing Index and the S&P 500 index year-over-year percent change, since 2011.",
+        "descKo": null,
+        "date": "2026-12-02",
+        "sourceUrl": "https://www.isabelnet.com/ism-manufacturing-index-vs-sp-500-index/",
+        "image": "/isabelnet-charts/2026-12-03/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "U.S. Households’ Allocation to Equity, Real Estate and Cash",
+        "titleKo": null,
+        "desc": "Americans have never had more money in the market. Household stock allocations are at record highs. The risk is that confidence can evaporate almost as fast as it builds.",
+        "descKo": null,
+        "date": "2026-12-02",
+        "sourceUrl": "https://www.isabelnet.com/equity-u-s-households-aggregate-financial-asset-allocation/",
+        "image": "/isabelnet-charts/2026-12-03/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Survey – Will U.S. Treasuries Be a Good Equity Hedge in the Next Recessions?",
+        "titleKo": null,
+        "desc": "U.S. Treasuries often cushion portfolio losses during recessions as investors flee risk, selling stocks and buying government bonds. Will they offer the same shelter in the next U.S. downturn?",
+        "descKo": null,
+        "date": "2026-12-02",
+        "sourceUrl": "https://www.isabelnet.com/blue-chip-economic-indicators-surveys-and-average-probability-of-u-s-recession/",
+        "image": "/isabelnet-charts/2026-12-03/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-01",
     "charts": [
       {
@@ -710,61 +765,6 @@
         "date": "2026-11-11",
         "sourceUrl": "https://www.isabelnet.com/nasdaq-100-index-and-percent-of-stocks-trading-above-50-day-moving-average/",
         "image": "/isabelnet-charts/2026-11-12/5.png",
-        "credit": "Source: ISABELNET"
-      }
-    ]
-  },
-  {
-    "runDate": "2026-11-11",
-    "charts": [
-      {
-        "title": "S&P 500 Index and Technical Score",
-        "titleKo": "S&P 500 지수 및 기술적 지표",
-        "desc": "The S&P 500’s technical reading fell to 30.67, putting it back in oversold territory and raising the odds of a relief bounce.",
-        "descKo": "S&P 500의 기술적 지표가 30.67로 하락하며 다시 과매도 구간에 진입함에 따라 기술적 반등 가능성이 커졌다.",
-        "date": "2026-11-10",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-index-and-technical-score/",
-        "image": "/isabelnet-charts/2026-11-11/1.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "S&P 500 Yearly Returns",
-        "titleKo": "S&P 500 연간 수익률",
-        "desc": "The lesson of the “10 best days” rule is stark: market timing can be costly. Miss the S&P 500’s 10 best days since 1990, and an investor’s annualized return would have fallen to roughly −15%.",
-        "descKo": "‘최고의 10일’ 규칙이 주는 교훈은 명확하다. 마켓 타이밍을 노리는 투자는 큰 비용을 치를 수 있다. 1990년 이후 S&P 500의 상승폭이 가장 컸던 10일을 놓칠 경우, 투자자의 연평균 수익률은 약 -15%까지 급락했을 것이다.",
-        "date": "2026-11-10",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-yearly-returns/",
-        "image": "/isabelnet-charts/2026-11-11/2.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Sentiment Indicator and Stock Positioning",
-        "titleKo": "투자 심리 지표 및 주식 포지셔닝",
-        "desc": "Goldman Sachs’ U.S. Equity Sentiment Indicator stands at 0.6. Historically, readings at similar levels have been followed by an average 1.1% gain in the S&P 500 over the next month.",
-        "descKo": "골드만삭스의 미국 주식 투자 심리 지표가 0.6을 기록했다. 과거 비슷한 수준을 보였을 때 S&P 500은 다음 달 평균 1.1%의 상승세를 보였다.",
-        "date": "2026-11-10",
-        "sourceUrl": "https://www.isabelnet.com/sentiment-indicator-and-stock-positioning/",
-        "image": "/isabelnet-charts/2026-11-11/3.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Insider Transactions Ratio",
-        "titleKo": "내부자 거래 비율",
-        "desc": "The Insider Transactions Ratio remains in neutral territory, with buying and selling nearly balanced. For now, corporate insiders appear to be waiting for a clearer market direction.",
-        "descKo": "내부자 거래 비율은 매수와 매도가 균형을 이루며 중립 영역에 머물러 있다. 현재 기업 내부자들은 시장 방향성이 더 뚜렷해지기를 기다리는 모습이다.",
-        "date": "2026-11-10",
-        "sourceUrl": "https://www.isabelnet.com/insider-transactions-ratio/",
-        "image": "/isabelnet-charts/2026-11-11/4.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Valuations – S&P 500 NTM P/E",
-        "titleKo": "밸류에이션 – S&P 500 향후 12개월(NTM) P/E",
-        "desc": "The S&P 500 equal-weight index trades at 16 times forward earnings, versus 18 times for the benchmark. The valuation gap has narrowed sharply in recent months.",
-        "descKo": "S&P 500 동일가중 지수의 선행 주가수익비율(P/E)은 16배로, 벤치마크 지수의 18배와 비교된다. 최근 몇 달 사이 밸류에이션 격차는 크게 좁혀졌다.",
-        "date": "2026-11-10",
-        "sourceUrl": "https://www.isabelnet.com/valuation-sp-500-ntm-p-e/",
-        "image": "/isabelnet-charts/2026-11-11/5.png",
         "credit": "Source: ISABELNET"
       }
     ]
