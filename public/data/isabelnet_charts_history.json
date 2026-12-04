@@ -3,6 +3,61 @@
     "runDate": "2026-12-04",
     "charts": [
       {
+        "title": "S&P 500 CAPE Ratio vs. Subsequent 10 Year Annualized Real Return",
+        "titleKo": "S&P 500 쉴러 CAPE 지수와 향후 10년 연평균 실질 수익률",
+        "desc": "The S&P 500 is trading at a Shiller CAPE valuation reached only in the market’s most expensive periods. History suggests real annualized returns of -3.8% to -1.4% over the next decade.",
+        "descKo": "S&P 500 지수가 시장 역사상 가장 고평가되었던 시기에나 볼 수 있었던 쉴러 CAPE 지수 수준에서 거래되고 있다. 과거 데이터를 고려할 때, 향후 10년간 연평균 실질 수익률은 -3.8%에서 -1.4% 수준이 될 것으로 전망된다.",
+        "date": "2026-12-04",
+        "sourceUrl": "https://www.isabelnet.com/valuation-real-sp-500-index-with-recessions-and-sp-500-shiller-cape-ratio/",
+        "image": "/isabelnet-charts/2026-12-04/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Consecutive Down Decembers",
+        "titleKo": "S&P 500의 12월 연속 하락세",
+        "desc": "The S&P 500 has finished December in the red in each of the past two years. It has never fallen three Decembers in a row, giving bulls a reason to stay optimistic.",
+        "descKo": "S&P 500 지수가 최근 2년 연속으로 12월 마감을 하락세로 장식했다. 역사적으로 3년 연속 12월 하락을 기록한 사례는 없다는 점이 시장 강세론자들에게 낙관적인 전망을 제시하고 있다.",
+        "date": "2026-12-04",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-next-calendar-year-eps-revision-august-through-december/",
+        "image": "/isabelnet-charts/2026-12-04/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Fear & Greed Index – Investor Sentiment",
+        "titleKo": "공포·탐욕 지수(Fear & Greed Index)로 본 투자 심리",
+        "desc": "With the Fear & Greed Index at 47, sentiment has settled into neutral territory. There’s little sign of panic or euphoria, but still room for stocks to climb.",
+        "descKo": "공포·탐욕 지수가 47을 기록하며 투자 심리가 중립 구간에 안착했다. 현재 시장에는 패닉이나 과도한 낙관의 징후는 나타나지 않고 있으나, 주가가 추가로 상승할 여력은 남아 있다.",
+        "date": "2026-12-04",
+        "sourceUrl": "https://www.isabelnet.com/fear-greed-index-investor-sentiment/",
+        "image": "/isabelnet-charts/2026-12-04/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "NAAIM Exposure Index – Investor Sentiment​",
+        "titleKo": "NAAIM 노출 지수(NAAIM Exposure Index)로 본 투자 심리",
+        "desc": "Active managers are growing cautious on US stocks, cutting exposure to its lowest level since the tariff tantrum over a year and a half ago. The NAAIM Exposure Index now stands at 48.60. The National Association of Active Investment Managers Exposure Index tracks the two-week average of U.S. equity exposure reported by NAAIM members.",
+        "descKo": "액티브 매니저들이 미국 주식에 대해 신중한 태도를 보이며 주식 노출도를 1년 6개월 전 관세 발작 이후 최저 수준으로 낮췄다. 현재 NAAIM 노출 지수는 48.60을 기록 중이다. 전미액티브투자매니저협회(NAAIM) 노출 지수는 NAAIM 회원들이 보고한 미국 주식 보유 비중의 2주 평균치를 추적한다.",
+        "date": "2026-12-04",
+        "sourceUrl": "https://www.isabelnet.com/investor-sentiment-naaim-exposure-index-and-sp-500/",
+        "image": "/isabelnet-charts/2026-12-04/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 CAPE Ratio, U.S. Household Allocations to Equities and Cash Rates",
+        "titleKo": "S&P 500 쉴러 CAPE 지수, 미국 가계의 주식 비중 및 현금 금리",
+        "desc": "The Shiller CAPE has sent U.S. stocks into the stratosphere. Investors may enjoy the climb, but history suggests rich valuations can weigh on future returns and leave markets more exposed to losses.",
+        "descKo": "쉴러 CAPE 지수의 상승으로 미국 증시가 고공행진을 이어가고 있다. 투자자들은 현재의 상승세를 즐기고 있을지 모르나, 과거 사례는 높은 밸류에이션이 향후 수익률을 저해하고 시장을 하락 위험에 더 취약하게 만들 수 있음을 시사한다.",
+        "date": "2026-12-04",
+        "sourceUrl": "https://www.isabelnet.com/valuation-u-s-market-capitalization-to-gdp-and-cyclically-adjusted-p-e-shiller-cape/",
+        "image": "/isabelnet-charts/2026-12-04/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
+    "runDate": "2026-12-04",
+    "charts": [
+      {
         "title": "U.S. Real GDP vs. Nonfarm Payrolls",
         "titleKo": "미국 실질 GDP와 비농업 부문 고용 지표 비교",
         "desc": "The U.S. economy is growing without much hiring. That’s unusual: stronger output usually brings more jobs.",
@@ -710,61 +765,6 @@
         "date": "2026-11-13",
         "sourceUrl": "https://www.isabelnet.com/valuation-u-s-market-capitalization-to-gdp-and-cyclically-adjusted-p-e-shiller-cape/",
         "image": "/isabelnet-charts/2026-11-14/5.png",
-        "credit": "Source: ISABELNET"
-      }
-    ]
-  },
-  {
-    "runDate": "2026-11-13",
-    "charts": [
-      {
-        "title": "Average S&P 500 Return 12 Months After the Midterm Election, by Results",
-        "titleKo": "중간선거 결과별 S&P 500 지수 12개월 평균 수익률",
-        "desc": "In the year after midterm elections, stocks gained an average of 15.5% when a Republican held the White House and Democrats controlled Congress. The S&P 500 rose in all 19 cycles, with gains across every political configuration.",
-        "descKo": "중간선거 이후 1년간 공화당이 집권하고 민주당이 의회를 장악했을 때 주가는 평균 15.5% 상승했다. S&P 500 지수는 지난 19번의 선거 주기 모두 상승세를 보였으며, 어떤 정치적 조합에서도 수익률은 플러스였다.",
-        "date": "2026-11-12",
-        "sourceUrl": "https://www.isabelnet.com/u-s-election-hedges-sp-500-option-volumes/",
-        "image": "/isabelnet-charts/2026-11-13/1.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Sentiment – Risk Appetite and Expected U.S. Equity Market Performance",
-        "titleKo": "투자 심리 – 위험 선호도와 미국 주식시장 기대 수익률",
-        "desc": "Risk appetite for U.S. equities has picked up in November as fund managers reassess the post-midterm political landscape. But they’re not reaching for risk: defensive stocks remain in favor.",
-        "descKo": "11월 들어 펀드 매니저들이 중간선거 이후의 정치적 지형을 재평가하면서 미국 주식에 대한 위험 선호도가 높아졌다. 다만 공격적인 위험 추구보다는 방어주에 대한 선호가 여전히 우세하다.",
-        "date": "2026-11-12",
-        "sourceUrl": "https://www.isabelnet.com/risk-appetite-and-expected-u-s-equity-market-performance/",
-        "image": "/isabelnet-charts/2026-11-13/2.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "MSCI ACWI Aggregate Earnings Growth",
-        "titleKo": "MSCI ACWI 전체 기업 이익 성장률",
-        "desc": "Corporate profits are still surging. As earnings season winds down, global earnings growth looks set to hold at 33% in Q3. The rally is broadening beyond tech, energy and materials, and Europe is gaining on the U.S..",
-        "descKo": "기업 수익이 지속적으로 급증하고 있다. 실적 시즌이 마무리되는 가운데 3분기 글로벌 기업 이익 성장률은 33% 수준을 유지할 것으로 보인다. 랠리는 기술, 에너지, 소재 업종을 넘어 확대되고 있으며 유럽 시장이 미국을 추격하고 있다.",
-        "date": "2026-11-12",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-yoy-earnings-growth/",
-        "image": "/isabelnet-charts/2026-11-13/3.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "S&P 500 Implied Correlation",
-        "titleKo": "S&P 500 내재 상관계수",
-        "desc": "Correlation across S&P 500 stocks bounced from an unusually low level but remained subdued, as investors focused more closely on fundamentals.",
-        "descKo": "S&P 500 구성 종목 간 상관계수는 이례적인 저점 수준에서 반등했으나, 투자자들이 펀더멘털에 더욱 집중함에 따라 여전히 낮은 수준을 유지했다.",
-        "date": "2026-11-12",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-realized-3-month-average-stock-correlation/",
-        "image": "/isabelnet-charts/2026-11-13/4.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Temporary Help Services Jobs vs. Real GDP and U.S. Recessions",
-        "titleKo": "임시직 서비스업 고용과 실질 GDP 및 미국 경기침체",
-        "desc": "Temporary Help Services Jobs stand at 3.03% YoY in October. The relationship between Temporary Help Services jobs and the macroeconomy is complex. Declines in Temporary Help Services Jobs are often considered a leading indicator of a potential recession (red line at -3.5%), but they do not always guarantee one, as other economic factors can impact the labor market and job growth. However, when Temporary Help Services Jobs were below -3.5% YoY in 2001, 2007 and 2020, a recession was on the horizon in the United States.",
-        "descKo": "10월 임시직 서비스업 고용은 전년 대비 3.03% 증가했다. 임시직 고용과 거시경제의 상관관계는 복합적이다. 임시직 고용의 감소(-3.5% 선)는 흔히 잠재적 경기침체의 선행지표로 간주되지만, 노동시장과 고용 성장에 영향을 미치는 다른 경제 요인들로 인해 항상 경기침체를 보장하는 것은 아니다. 다만 2001년, 2007년, 2020년 당시 임시직 고용이 전년 대비 -3.5% 이하로 떨어졌을 때 미국에는 경기침체가 닥쳤다.",
-        "date": "2026-11-12",
-        "sourceUrl": "https://www.isabelnet.com/temporary-help-services-vs-real-gdp-and-u-s-recession/",
-        "image": "/isabelnet-charts/2026-11-13/5.png",
         "credit": "Source: ISABELNET"
       }
     ]
