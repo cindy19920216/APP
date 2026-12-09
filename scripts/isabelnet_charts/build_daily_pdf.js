@@ -89,7 +89,7 @@ const html = `<!doctype html>
     text-transform: uppercase;
     color: var(--gold);
     font-weight: 800;
-    margin-bottom: 2px;
+    margin-bottom: 8px;
   }
   header h1 { font-size: 16px; font-weight: 700; margin: 0; }
   header .sub { font-size: 8.5px; color: var(--ink-faint); text-align: right; }
