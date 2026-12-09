@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-09",
+    "charts": [
+      {
+        "title": "S&P 500 Index and Technical Score",
+        "titleKo": "S&P 500 지수 및 기술적 지표",
+        "desc": "At 41.97, the S&P 500’s technical reading points to a more cautious market. Reversal risk is elevated, making profit-taking and tighter risk management prudent until a bullish trend is confirmed.",
+        "descKo": "S&P 500의 기술적 지표가 41.97을 기록하며 시장에 대한 신중한 접근을 시사하고 있다. 반락 위험이 높아진 만큼, 상승 추세가 확정될 때까지는 차익 실현과 리스크 관리를 강화하는 것이 현명하다.",
+        "date": "2026-12-08",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-index-and-technical-score/",
+        "image": "/isabelnet-charts/2026-12-09/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Weekly Announced Buybacks",
+        "titleKo": "S&P 500 기업 주간 자사주 매입 발표",
+        "desc": "S&P 500 buyback announcements have surged over the past three months. Corporate America is putting its cash to work, giving stocks a steady source of support.",
+        "descKo": "지난 3개월간 S&P 500 기업들의 자사주 매입 발표가 급증했다. 미국 기업들이 현금을 적극적으로 활용하기 시작하면서 주가에 꾸준한 지지력을 제공하고 있다.",
+        "date": "2026-12-08",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-weekly-announced-buybacks/",
+        "image": "/isabelnet-charts/2026-12-09/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Equity Market Concentration – Market Capitalization of 10 Largest Companies as Share of S&P 500 Total",
+        "titleKo": "주식 시장 집중도 – S&P 500 상위 10개 기업의 시가총액 비중",
+        "desc": "The S&P 500 is increasingly top-heavy: its 10 largest stocks make up 38% of the index and 34% of its earnings, leaving the benchmark more reliant on a narrow group of companies.",
+        "descKo": "S&P 500의 상단 쏠림 현상이 심화되고 있다. 상위 10개 종목이 지수에서 차지하는 비중은 38%, 이익 비중은 34%에 달해 벤치마크가 소수 종목에 의존하는 경향이 커졌다.",
+        "date": "2026-12-08",
+        "sourceUrl": "https://www.isabelnet.com/equity-market-concentration-market-capitalization-of-10-largest-companies-as-share-of-sp-500-total/",
+        "image": "/isabelnet-charts/2026-12-09/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Discretionary vs. Systematic Equity Positioning",
+        "titleKo": "재량적 투자자와 체계적 전략의 주식 포지셔닝",
+        "desc": "Systematic strategies are just starting to rebuild exposure, with positioning at the 18th percentile. Discretionary investors have closed their underweight, lifting positioning to the 32nd percentile.",
+        "descKo": "체계적 전략의 주식 노출도가 18퍼센타일 수준에서 이제 막 확대되기 시작했다. 재량적 투자자들은 비중 축소 전략을 종료하며 포지셔닝을 32퍼센타일로 끌어올렸다.",
+        "date": "2026-12-08",
+        "sourceUrl": "https://www.isabelnet.com/discretionary-vs-systematic-equity-positioning/",
+        "image": "/isabelnet-charts/2026-12-09/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Cumulative Change in S&P 500 Price and Earnings",
+        "titleKo": "S&P 500 주가와 기업 이익의 누적 변동",
+        "desc": "Wall Street sees S&P 500 earnings per share climbing through 2028. Despite volatile valuations, the market’s gains over the past few years have broadly tracked upward revisions to earnings estimates.",
+        "descKo": "월가는 S&P 500의 주당순이익(EPS)이 2028년까지 꾸준히 증가할 것으로 내다본다. 밸류에이션 변동성에도 불구하고, 지난 몇 년간 시장의 상승세는 전반적으로 실적 전망치 상향 조정과 궤를 같이했다.",
+        "date": "2026-12-08",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-price-and-earnings-growth-estimates/",
+        "image": "/isabelnet-charts/2026-12-09/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-08",
     "charts": [
       {
@@ -710,61 +765,6 @@
         "date": "2026-11-17",
         "sourceUrl": "https://www.isabelnet.com/flows-into-global-equity-funds/",
         "image": "/isabelnet-charts/2026-11-18/5.png",
-        "credit": "Source: ISABELNET"
-      }
-    ]
-  },
-  {
-    "runDate": "2026-11-17",
-    "charts": [
-      {
-        "title": "Investor Sentiment – U.S. Market Greed/Fear Index",
-        "titleKo": "투자 심리 – 미국 시장 공포·탐욕 지수",
-        "desc": "Last week’s rally lifted the broader market, and sentiment remains neutral, with the Greed and Fear Index at 55.08. With short-term indicators still oversold, the rebound may not be over.",
-        "descKo": "지난주 증시 랠리로 시장 전반이 상승했으나, 공포·탐욕 지수는 55.08로 중립 수준을 유지하고 있다. 단기 지표상 여전히 과매도 구간에 머물러 있어 반등세가 이어질 가능성이 있다.",
-        "date": "2026-11-16",
-        "sourceUrl": "https://www.isabelnet.com/investor-sentiment-u-s-market-greed-fear-index/",
-        "image": "/isabelnet-charts/2026-11-17/1.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Returns – Major IPOs Since Google in 2004",
-        "titleKo": "수익률 – 2004년 구글 이후 주요 기업공개(IPO)",
-        "desc": "Anthropic may go public later this week. The first-day pop can be thrilling. The first year, far less so: major IPOs have suffered average drawdowns of more than 55% since 2004.",
-        "descKo": "앤스로픽이 이번 주 후반 상장할 것으로 예상된다. 상장 첫날의 급등세는 매력적일 수 있으나, 1년 후 상황은 다르다. 2004년 이후 주요 IPO 종목들은 첫해 평균 55% 이상의 하락세를 겪었다.",
-        "date": "2026-11-16",
-        "sourceUrl": "https://www.isabelnet.com/returns-major-ipos-since-google-in-2004/",
-        "image": "/isabelnet-charts/2026-11-17/2.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Consolidated Equity Positioning",
-        "titleKo": "통합 주식 포지셔닝",
-        "desc": "Consolidated equity positioning edged up from the 20th to the 26th percentile, but remains firmly underweight, leaving room to add risk if sentiment improves.",
-        "descKo": "통합 주식 포지셔닝은 백분위 20에서 26으로 소폭 상승했으나, 여전히 비중 축소 상태를 유지하고 있어 투자 심리 개선 시 위험 자산을 확대할 여력이 있다.",
-        "date": "2026-11-16",
-        "sourceUrl": "https://www.isabelnet.com/consolidated-equity-positioning-2/",
-        "image": "/isabelnet-charts/2026-11-17/3.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Mega-Cap Growth and Large-Cap Tech Positioning",
-        "titleKo": "메가캡 성장주 및 대형 기술주 포지셔닝",
-        "desc": "Mega-cap growth and large-cap Tech positioning has climbed from the 7th to the 26th percentile, but remains modestly underweight. Better news could draw more risk back into the trade.",
-        "descKo": "메가캡 성장주와 대형 기술주 포지셔닝은 백분위 7에서 26으로 상승했으나, 여전히 완만한 비중 축소 상태다. 호재가 유입될 경우 해당 섹터로의 위험 자산 유입이 다시 증가할 수 있다.",
-        "date": "2026-11-16",
-        "sourceUrl": "https://www.isabelnet.com/mega-cap-growth-tech-positioning/",
-        "image": "/isabelnet-charts/2026-11-17/4.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "MSCI World Sector/Style Valuations",
-        "titleKo": "MSCI 세계 섹터·스타일 밸류에이션",
-        "desc": "Many sectors and investment styles still command rich valuations. Global tech is the exception, trading below its historical range and cheaper than other sectors.",
-        "descKo": "다수의 섹터와 투자 스타일은 여전히 높은 밸류에이션을 기록 중이다. 다만 글로벌 기술주는 역사적 범위보다 낮은 가격에 거래되고 있어 타 섹터 대비 저평가된 예외적인 모습을 보이고 있다.",
-        "date": "2026-11-16",
-        "sourceUrl": "https://www.isabelnet.com/valuation-msci-u-s-p-e-ratio/",
-        "image": "/isabelnet-charts/2026-11-17/5.png",
         "credit": "Source: ISABELNET"
       }
     ]
