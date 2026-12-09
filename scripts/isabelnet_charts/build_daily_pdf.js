@@ -51,25 +51,48 @@ const html = `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
 <style>
+  :root{
+    --paper:#f3f6f3;
+    --paper-raised:#ffffff;
+    --ink:#16211c;
+    --ink-soft:#4c5a52;
+    --ink-faint:#7c887f;
+    --line:#d8dfd9;
+    --accent:#0f6e5e;
+    --accent-soft:#e3efe9;
+    --accent-ink:#0a4a3f;
+    --gold:#a6752c;
+  }
   * { box-sizing: border-box; }
   html, body {
-    font-family: "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    color: #1a1a1a;
+    font-family: "Nanum Gothic", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
     margin: 0;
     padding: 0;
   }
   body { padding: 10mm 9mm 6mm; display: flex; flex-direction: column; }
   header {
-    margin-bottom: 7px;
-    border-bottom: 1.5px solid #1a1a1a;
-    padding-bottom: 5px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 6px;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
   }
-  header h1 { font-size: 16px; margin: 0; }
-  header .sub { font-size: 9px; color: #666; }
+  header .title-wrap { display: flex; flex-direction: column; }
+  header .eyebrow {
+    font-size: 7.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  header h1 { font-size: 16px; font-weight: 700; margin: 0; }
+  header .sub { font-size: 8.5px; color: var(--ink-faint); text-align: right; }
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -77,7 +100,8 @@ const html = `<!doctype html>
     flex: 1;
   }
   .card {
-    border: 1px solid #e3e3e3;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
     border-radius: 6px;
     padding: 6px 7px;
     display: flex;
@@ -89,31 +113,45 @@ const html = `<!doctype html>
   .idx {
     flex: 0 0 auto;
     font-size: 9px;
-    color: #fff;
-    background: #1a1a1a;
+    font-weight: 800;
+    color: var(--paper-raised);
+    background: var(--accent);
     border-radius: 8px;
     padding: 1px 6px;
     line-height: 1.4;
   }
-  .card h2 { font-size: 11.5px; margin: 0; line-height: 1.25; }
+  .card h2 { font-size: 11.5px; font-weight: 700; margin: 0; line-height: 1.25; color: var(--ink); }
   .card img {
     width: 100%;
     max-height: 68mm;
     object-fit: contain;
     display: block;
     margin: 2px 0 4px;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper-raised);
   }
   .card:last-child img { max-height: 48mm; }
-  .desc { font-size: 9px; line-height: 1.4; margin: 0 0 3px; color: #333; }
-  .credit { font-size: 7.5px; color: #999; margin: 0; margin-top: auto; }
-  footer { font-size: 7.5px; color: #aaa; text-align: center; margin-top: 5px; }
+  .desc { font-size: 9px; line-height: 1.4; margin: 0 0 3px; color: var(--ink-soft); }
+  .credit { font-size: 7.5px; color: var(--ink-faint); margin: 0; margin-top: auto; }
+  .credit a { color: var(--accent-ink); text-decoration: none; }
+  footer {
+    font-size: 7.5px;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--line);
+  }
 </style>
 </head>
 <body>
   <header>
-    <h1>오늘의 차트 — ${esc(entry.runDate)}</h1>
-    <div class="sub">Herencia · 공부하기 &gt; Econ Idea · ISABELNET 제휴 차트</div>
+    <div class="title-wrap">
+      <div class="eyebrow">Today's Chart</div>
+      <h1>오늘의 차트 — ${esc(entry.runDate)}</h1>
+    </div>
+    <div class="sub">Herencia · 공부하기 &gt; Econ Idea<br/>ISABELNET 제휴 차트</div>
   </header>
   <div class="grid">
   ${cardsHtml}
