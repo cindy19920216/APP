@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-10",
+    "charts": [
+      {
+        "title": "Number of S&P 500 Record Closes",
+        "titleKo": null,
+        "desc": "TheS&P500hasgained0.13%onaverage,fromtheNovemberclosethroughDecember14since1950.Thefinalstretchhasbeenstronger:fromDecember15toyear-end,theaveragegainis1.29%,andtheindexhasrisenin59of76years.",
+        "descKo": null,
+        "date": "2026-12-10",
+        "sourceUrl": "https://www.isabelnet.com/number-of-sp-500-record-closes/",
+        "image": "/isabelnet-charts/2026-12-10/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Median S&P 500 Return After Fed Rates Hikes vs. Rate Cuts",
+        "titleKo": null,
+        "desc": "Historically, Fed hikes have been followed by stronger returns for U.S. stocks than cuts: an average 11.5% gain over the next year, with stocks higher in 86% of periods. Bulls have reason to like that.",
+        "descKo": null,
+        "date": "2026-12-10",
+        "sourceUrl": "https://www.isabelnet.com/emerging-market-rates-shock-em-rate-hikes-vs-cuts/",
+        "image": "/isabelnet-charts/2026-12-10/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Valuations – S&P 500 NTM P/E",
+        "titleKo": null,
+        "desc": "Theequal-weightS&P500tradesat16timesforwardearnings,comparedwith18timesforthebenchmark.Thevaluationgaphasnarrowedsharplyinrecentmonths.",
+        "descKo": null,
+        "date": "2026-12-10",
+        "sourceUrl": "https://www.isabelnet.com/valuation-sp-500-ntm-p-e/",
+        "image": "/isabelnet-charts/2026-12-10/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Forward P/E Ratio and Subsequent 5-Year Returns",
+        "titleKo": null,
+        "desc": "As the S&P 500 forward P/E has fallen, history shows that annual returns have generally been higher over the following five years, though this is no guarantee.",
+        "descKo": null,
+        "date": "2026-12-10",
+        "sourceUrl": "https://www.isabelnet.com/forward-p-e-ratio-and-subsequent-5-year-annualized-returns/",
+        "image": "/isabelnet-charts/2026-12-10/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Trading Activity",
+        "titleKo": null,
+        "desc": "Schwab retail clients turned more cautious in November. The STAX dropped 9.59% to 56.0, marking its first losing month since August and its lowest close since May.",
+        "descKo": null,
+        "date": "2026-12-10",
+        "sourceUrl": "https://www.isabelnet.com/nasdaq-100-index-and-percent-of-stocks-trading-above-50-day-moving-average/",
+        "image": "/isabelnet-charts/2026-12-10/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-09",
     "charts": [
       {
@@ -710,61 +765,6 @@
         "date": "2026-11-18",
         "sourceUrl": "https://www.isabelnet.com/sp-500-weekly-chart-with-200-week-moving-average/",
         "image": "/isabelnet-charts/2026-11-19/5.png",
-        "credit": "Source: ISABELNET"
-      }
-    ]
-  },
-  {
-    "runDate": "2026-11-18",
-    "charts": [
-      {
-        "title": "S&P 500 Index and Technical Score",
-        "titleKo": "S&P 500 지수 및 기술적 지표 분석",
-        "desc": "The S&P 500’s technical reading improved last week, reaching 47.39. The rebound could continue, but caution still makes sense until the market shows more strength.",
-        "descKo": "지난주 S&P 500의 기술적 지표는 47.39로 개선되었다. 반등세가 이어질 수 있으나, 시장이 더 확실한 강세를 보일 때까지는 신중한 접근이 필요하다.",
-        "date": "2026-11-17",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-index-and-technical-score/",
-        "image": "/isabelnet-charts/2026-11-18/1.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "S&P 500 Weekly Announced Buybacks",
-        "titleKo": "S&P 500 기업 주간 자사주 매입 발표",
-        "desc": "Buyback announcements from S&P 500 firms have spiked over the past three months. Corporate America’s hunger for its own shares is providing a steady floor for stock prices.",
-        "descKo": "최근 3개월간 S&P 500 기업들의 자사주 매입 발표가 급증했다. 기업들의 자사주 매입 선호 현상이 주가 하방을 견고하게 지지하고 있다.",
-        "date": "2026-11-17",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-weekly-announced-buybacks/",
-        "image": "/isabelnet-charts/2026-11-18/2.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Performance – MCG & Tech Ratio to the Rest of the S&P 500",
-        "titleKo": "성과 분석 – S&P 500 내 MCG 및 기술주 비중 대비 성과",
-        "desc": "The relative performance of MCG & Tech has dipped slightly below its long-run trend. Since this level has triggered five sharp rebounds since 2024, the odds still favor an overweight position.",
-        "descKo": "MCG(메가캡 성장주) 및 기술주의 상대적 성과가 장기 추세선 아래로 소폭 하락했다. 2024년 이후 이 구간에서 다섯 차례 급반등이 있었던 점을 고려하면, 비중 확대 전략이 여전히 유리하다.",
-        "date": "2026-11-17",
-        "sourceUrl": "https://www.isabelnet.com/performance-of-sp-500-megacap-growth-stocks-vs-rest-of-sp-500/",
-        "image": "/isabelnet-charts/2026-11-18/3.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Insider Transactions Ratio",
-        "titleKo": "내부자 거래 비율",
-        "desc": "Insider buying and selling remain nearly balanced, keeping the Insider Transactions Ratio in neutral territory. For now, corporate insiders are holding back, waiting for the market to pick a direction.",
-        "descKo": "내부자 매수와 매도가 균형을 이루며 내부자 거래 비율은 중립 구간에 머물러 있다. 기업 내부자들은 현재 시장이 방향성을 잡을 때까지 관망세를 유지하고 있다.",
-        "date": "2026-11-17",
-        "sourceUrl": "https://www.isabelnet.com/insider-transactions-ratio/",
-        "image": "/isabelnet-charts/2026-11-18/4.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Flows into Global Equity Funds",
-        "titleKo": "글로벌 주식형 펀드 자금 유입",
-        "desc": "Cash continues to flood DM and EM equity funds. The sharp jump in monthly inflows shows investors are aggressively chasing risk once again.",
-        "descKo": "선진국(DM) 및 신흥국(EM) 주식형 펀드로 자금 유입이 지속되고 있다. 월간 유입액의 급격한 증가는 투자자들이 다시 공격적으로 위험 자산을 쫓고 있음을 보여준다.",
-        "date": "2026-11-17",
-        "sourceUrl": "https://www.isabelnet.com/flows-into-global-equity-funds/",
-        "image": "/isabelnet-charts/2026-11-18/5.png",
         "credit": "Source: ISABELNET"
       }
     ]
