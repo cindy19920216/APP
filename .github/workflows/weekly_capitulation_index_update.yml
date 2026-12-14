@@ -37,7 +37,7 @@ jobs:
 
       - name: KOSPI Capitulation Index 재계산 (kospi_capitulation_index.py)
         env:
-          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY || secrets.ECOS_APPKEY }}
         run: python kospi_capitulation_index.py
 
       - name: Sentiment Indicator "나만의 지표" 탭용 스냅샷 JSON 생성

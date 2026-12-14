@@ -21,7 +21,7 @@ KOSPI Capitulation Index (프로토타입)
     실데이터로 전환(모두 실패 시에만 synthetic으로 폴백):
     - VKOSPI(내재변동성) 자체는 KRX가 산출을 독점하고 있어 무료로 구할 수 있는 곳이 없음
       (네이버금융/야후파이낸스/TradingView/Investing.com 모두 확인함). 대신 KOSPI 지수
-      (Yahoo Finance `^KS11`) 일별수익률의 20거래일 롤링 실현변동성(연율화)을 대용치로 사용.
+      (Yahoo Finance `^KS11`) 일별수익률로 만든 "하락 충격"(20거래일 하방 변동성 ÷ 1년 실현변동성, 로그)을 대용치로 사용(2026-12-15부터, 이전엔 20일 실현변동성).
     - 개인 순매도 강도: 네이버금융 `investorDealTrendDay.naver`(KOSPI 일자별 투자자
       순매수, 2006년 이후 존재, 로그인 불필요) — page 파라미터로 페이지네이션되어 있어
       구간을 덮을 때까지 순차 조회.
@@ -195,9 +195,17 @@ def fetch_vkospi(start: str, end: str) -> pd.Series:
         if close.empty:
             raise ValueError("Yahoo Finance에서 ^KS11 데이터를 받지 못했습니다")
         log_ret = np.log(close / close.shift(1))
-        realized_vol = log_ret.rolling(window=20, min_periods=15).std() * np.sqrt(252) * 100
-        print("[Info] Successfully computed VKOSPI proxy (KOSPI realized volatility) from Yahoo Finance.")
-        return realized_vol.dropna().rename("vkospi")
+        # 2026-12-15 변경: 단순 20일 실현변동성은 오를 때·내릴 때를 구분하지 않아, 2026년
+        # 4~6월처럼 월 +30% 급등하며 변동성이 커진 과열 구간을 '극단적 패닉'(-4 한계값)으로
+        # 읽었다. VIX/VKOSPI처럼 하락 때 치솟는 성격을 살리려고 (1) 하락일 수익률만 쓴
+        # 20일 하방 변동성을 (2) 직전 1년 실현변동성 대비 로그 비율로 본다 — 변동성 '수준'이
+        # 아니라 최근 국면 대비 '하락 충격'이라 고변동성 장세가 길어져도 -4에 붙지 않는다.
+        # 확인: 2008 GFC·2011·2020 코로나·2024-08 급락은 -2~-3, 2026-05 급등장은 +0.8.
+        down_vol = np.sqrt((log_ret.clip(upper=0) ** 2).rolling(window=20, min_periods=15).mean() * 252)
+        base_vol = log_ret.rolling(window=252, min_periods=120).std() * np.sqrt(252)
+        shock = np.log(down_vol / base_vol).replace([np.inf, -np.inf], np.nan)
+        print("[Info] Successfully computed VKOSPI proxy (KOSPI downside-volatility shock) from Yahoo Finance.")
+        return shock.dropna().rename("vkospi")
     except Exception as e:
         print(f"[Warning] Failed to compute VKOSPI proxy via Yahoo Finance ({e}). Falling back to synthetic generator...")
         return generate_synthetic_series("vkospi", start, end)
