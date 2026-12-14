@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-14",
+    "charts": [
+      {
+        "title": "Investor Sentiment – U.S. Market Greed/Fear Index",
+        "titleKo": "투자 심리 – 미국 시장 공포·탐욕 지수",
+        "desc": "Sentiment reversed sharply last week, with the Greed and Fear Index at 60.96. Retail investors largely stayed on the sidelines. Any reflexive bounce remains fragile until the market confirms a more stable trend.",
+        "descKo": "지난주 투자 심리가 급격히 반전하며 공포·탐욕 지수는 60.96을 기록했다. 개인 투자자들은 대체로 관망세를 유지했다. 시장이 더 안정적인 흐름을 확인하기 전까지 기술적 반등은 여전히 취약한 상태다.",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.isabelnet.com/investor-sentiment-u-s-market-greed-fear-index/",
+        "image": "/isabelnet-charts/2026-12-14/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Weekly Announced Buybacks",
+        "titleKo": "S&P 500 주간 자사주 매입 발표 현황",
+        "desc": "S&P 500 buyback announcements have surged over the past three months, as corporate America puts cash to work, adding support to the market.",
+        "descKo": "지난 3개월간 S&P 500 기업들의 자사주 매입 발표가 급증했다. 미국 기업들이 현금을 적극적으로 활용하면서 시장을 뒷받침하고 있다.",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-weekly-announced-buybacks/",
+        "image": "/isabelnet-charts/2026-12-14/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Consolidated Equity Positioning",
+        "titleKo": "통합 주식 포지셔닝",
+        "desc": "Consolidated equity positioning is down to the 11th percentile. A brighter mood could bring investors back into risk.",
+        "descKo": "통합 주식 포지셔닝이 11퍼센타일 수준까지 하락했다. 투자 심리가 개선될 경우 투자자들의 위험 자산 복귀가 나타날 수 있다.",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.isabelnet.com/consolidated-equity-positioning-2/",
+        "image": "/isabelnet-charts/2026-12-14/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Sentiment Indicator and Stock Positioning",
+        "titleKo": "투자 심리 지표 및 주식 포지셔닝",
+        "desc": "Goldman Sachs’ U.S. Equity Sentiment Indicator stands at 0.7. At similar levels, the S&P 500 has historically gained an average of 1.1% over the next month",
+        "descKo": "골드만삭스의 미국 주식 심리 지표는 0.7을 기록하고 있다. 과거 비슷한 수준일 때 S&P 500 지수는 다음 한 달간 평균 1.1% 상승하는 경향을 보였다.",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.isabelnet.com/sentiment-indicator-and-stock-positioning/",
+        "image": "/isabelnet-charts/2026-12-14/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "U.S. Equity Index P/E Valuations vs. History",
+        "titleKo": "미국 주식 지수별 선행 PER 밸류에이션 비교",
+        "desc": "At 18 times forward earnings, the Nasdaq 100 trades below its 20-year median. The S&P 500 trades at 17 times, while the Russell 2000 is at 20 times.",
+        "descKo": "나스닥 100의 선행 PER은 18배로 지난 20년 중앙값보다 낮은 수준에서 거래되고 있다. S&P 500은 17배, 러셀 2000은 20배를 기록 중이다.",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.isabelnet.com/valuation-sp-500-next-twelve-months-p-e-multiple/",
+        "image": "/isabelnet-charts/2026-12-14/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-11",
     "charts": [
       {
@@ -710,61 +765,6 @@
         "date": "2026-11-20",
         "sourceUrl": "https://www.isabelnet.com/utilities-flows/",
         "image": "/isabelnet-charts/2026-11-21/5.png",
-        "credit": "Source: ISABELNET"
-      }
-    ]
-  },
-  {
-    "runDate": "2026-11-20",
-    "charts": [
-      {
-        "title": "Volatility – Odds the VIX at Least Doubles within 12 Months",
-        "titleKo": "변동성: VIX 지수가 12개월 내 최소 두 배로 급등할 확률",
-        "desc": "When the VIX goes quiet, investors get comfortable. That’s often when complacency can build, and when protection is cheapest. Low volatility doesn’t mean the risk is gone.",
-        "descKo": "VIX가 낮아지면 투자자들은 안도감을 느낀다. 이는 곧 시장에 안일함이 쌓이고 위험 대비 비용이 가장 저렴해지는 시기이기도 하다. 저변동성이 곧 위험의 소멸을 의미하지는 않는다.",
-        "date": "2026-11-19",
-        "sourceUrl": "https://www.isabelnet.com/vix-index-and-vix-futures-noncommercial-net-long/",
-        "image": "/isabelnet-charts/2026-11-20/1.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "S&P 500 Forward Returns After 150+ Days Above the 200-Day Moving Average",
-        "titleKo": "S&P 500 지수가 200일 이동평균선을 150일 이상 상회한 후의 향후 수익률",
-        "desc": "The S&P 500 closed below its 200-day moving average for the first time in more than 150 trading days. Similar breaks since 1950 have been followed by an average 10.3% gain over the next year, above the S&P 500’s average return.",
-        "descKo": "S&P 500 지수가 150거래일 만에 처음으로 200일 이동평균선을 하회했다. 1950년 이후 유사한 이탈 사례들을 분석한 결과, 향후 1년간 평균 10.3%의 수익률을 기록하며 S&P 500의 평균 수익률을 상회했다.",
-        "date": "2026-11-19",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-forward-returns-after-150-days-above-the-200-day-moving-average/",
-        "image": "/isabelnet-charts/2026-11-20/2.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "Consecutive Years of S&P 500 Double-Digit Returns",
-        "titleKo": "S&P 500의 2자리수 수익률 연속 기록",
-        "desc": "IftheS&P500endstheyearupdoubledigits,itwillextenditswinningstreaktofouryears.Stocks have rarely had it this good.",
-        "descKo": "올해 S&P 500이 2자리수 상승률로 마감한다면 4년 연속 상승세를 이어가게 된다. 증시 역사상 보기 드문 호황이다.",
-        "date": "2026-11-19",
-        "sourceUrl": "https://www.isabelnet.com/sp-500-ten-year-returns-and-valuation/",
-        "image": "/isabelnet-charts/2026-11-20/3.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "U.S. Credit Spreads – High Yield OAS vs. Investment Grade OAS",
-        "titleKo": "미국 신용 스프레드: 하이일드 OAS와 투자등급 OAS 비교",
-        "desc": "Credit markets are showing little sign of stress: high-yield spreads are barely wider than investment-grade spreads. Investors appear relatively relaxed about default risk, but they’re not ignoring it.",
-        "descKo": "신용 시장은 아직 긴장감이 낮다. 하이일드 스프레드가 투자등급 스프레드와 거의 차이가 없다. 투자자들은 채무 불이행 위험을 비교적 낙관하고 있으나, 이를 완전히 배제하지는 않고 있다.",
-        "date": "2026-11-19",
-        "sourceUrl": "https://www.isabelnet.com/credit-risk-u-s-bbb-spreads/",
-        "image": "/isabelnet-charts/2026-11-20/4.png",
-        "credit": "Source: ISABELNET"
-      },
-      {
-        "title": "CTAs Exposure to Bonds",
-        "titleKo": "CTA의 채권 익스포저",
-        "desc": "CTAs remain cautious on rates. Bond exposure sits at the 14th percentile, and they’ve covered only a fraction of their shorts. There may be more covering to come.",
-        "descKo": "CTA는 여전히 금리 전망에 신중한 태도를 유지하고 있다. 채권 익스포저는 14백분위수 수준에 머물러 있으며, 숏 포지션의 일부만 청산한 상태로 향후 추가적인 숏 커버링이 나타날 가능성이 있다.",
-        "date": "2026-11-19",
-        "sourceUrl": "https://www.isabelnet.com/ctas-exposure-to-bonds/",
-        "image": "/isabelnet-charts/2026-11-20/5.png",
         "credit": "Source: ISABELNET"
       }
     ]
