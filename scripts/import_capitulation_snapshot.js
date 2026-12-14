@@ -16,7 +16,7 @@ const OUT_JSON = path.join(__dirname, '..', 'public', 'data', 'capitulation_snap
 // 계산 편의상 "양수=패닉"으로 정렬된 원시 z-score라, 최종 Capitulation_Index와 같은
 // "음수=항복(패닉), 양수=과열" 규약으로 보여주기 위해 부호를 반전해서 내보낸다.
 const COMPONENT_LABELS = {
-  vkospi: '하락 변동성 충격 (VKOSPI 대용치)',
+  vkospi: '변동성 (VKOSPI)',
   sell_pressure: '개인 순매도 강도',
   credit_growth: '신용융자 잔고 증감',
   breadth_200ma: '200일선 상회 비율',

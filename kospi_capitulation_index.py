@@ -21,7 +21,8 @@ KOSPI Capitulation Index (프로토타입)
     실데이터로 전환(모두 실패 시에만 synthetic으로 폴백):
     - VKOSPI(내재변동성) 자체는 KRX가 산출을 독점하고 있어 무료로 구할 수 있는 곳이 없음
       (네이버금융/야후파이낸스/TradingView/Investing.com 모두 확인함). 대신 KOSPI 지수
-      (Yahoo Finance `^KS11`) 일별수익률로 만든 "하락 충격"(20거래일 하방 변동성 ÷ 1년 실현변동성, 로그)을 대용치로 사용(2026-12-15부터, 이전엔 20일 실현변동성).
+      (Yahoo Finance `^KS11`) 실현변동성을 대용치로 썼으나, 2026-12-15부터 investing.com의
+      실제 VKOSPI(2013-08 이후)로 교체. 그 이전 구간만 실현변동성을 비율 보정해 잇는다.
     - 개인 순매도 강도: Npay 증권 모바일 API `m.stock.naver.com/api/index/KOSPI/trend`
       (날짜별 1회 호출, 2008년부터). 예전 `investorDealTrendDay.naver`는 2026-12에 410으로
       폐지돼 교체함(2026-12-15). 기타법인은 이 API에 없어 개인·외국인·기관계만 쓴다.
@@ -184,36 +185,7 @@ def generate_synthetic_series(name: str, start: str, end: str) -> pd.Series:
 # 2. 개별 지표 수집 함수 (API 실패 시 가상 데이터 fallback 포함)
 # ------------------------------------------------------------------
 
-def fetch_vkospi(start: str, end: str) -> pd.Series:
-    """VKOSPI 대용치: KOSPI 지수(Yahoo Finance `^KS11`) 일별수익률의 20거래일 롤링
-    실현변동성(연율화, %). VKOSPI(내재변동성)는 KRX가 산출을 독점하고 있어 KRX 로그인
-    세션 없이는 무료로 구할 수 있는 곳이 없음(네이버/야후/TradingView/Investing.com
-    모두 확인함, 2026-08-20). 실현변동성은 내재변동성과 정확히 같지는 않지만 방향성
-    (패닉 시 급등)은 동일하게 포착하는 표준적인 대체 지표."""
-    try:
-        period1 = int(pd.to_datetime(start).timestamp())
-        period2 = int(pd.to_datetime(end).timestamp())
-        close = fetch_yahoo_daily_close("%5EKS11", period1, period2)  # ^KS11 = KOSPI 지수
-        if close.empty:
-            raise ValueError("Yahoo Finance에서 ^KS11 데이터를 받지 못했습니다")
-        log_ret = np.log(close / close.shift(1))
-        # 2026-12-15 변경: 단순 20일 실현변동성은 오를 때·내릴 때를 구분하지 않아, 2026년
-        # 4~6월처럼 월 +30% 급등하며 변동성이 커진 과열 구간을 '극단적 패닉'(-4 한계값)으로
-        # 읽었다. VIX/VKOSPI처럼 하락 때 치솟는 성격을 살리려고 (1) 하락일 수익률만 쓴
-        # 20일 하방 변동성을 (2) 직전 1년 실현변동성 대비 로그 비율로 본다 — 변동성 '수준'이
-        # 아니라 최근 국면 대비 '하락 충격'이라 고변동성 장세가 길어져도 -4에 붙지 않는다.
-        # 확인: 2008 GFC·2011·2020 코로나·2024-08 급락은 -2~-3, 2026-05 급등장은 +0.8.
-        down_vol = np.sqrt((log_ret.clip(upper=0) ** 2).rolling(window=20, min_periods=15).mean() * 252)
-        base_vol = log_ret.rolling(window=252, min_periods=120).std() * np.sqrt(252)
-        shock = np.log(down_vol / base_vol).replace([np.inf, -np.inf], np.nan)
-        print("[Info] Successfully computed VKOSPI proxy (KOSPI downside-volatility shock) from Yahoo Finance.")
-        return shock.dropna().rename("vkospi")
-    except Exception as e:
-        print(f"[Warning] Failed to compute VKOSPI proxy via Yahoo Finance ({e}). Falling back to synthetic generator...")
-        return generate_synthetic_series("vkospi", start, end)
-
-
-# 개인 순매도 강도·신용융자 잔고 원자료는 저장소에 커밋해 둔다(data/kr_flows). 금융투자협회는
+# VKOSPI·개인 순매도 강도·신용융자 잔고 원자료는 저장소에 커밋해 둔다(data/kr_flows). 금융투자협회는
 # 해외(GitHub Actions) 접속을 막아서 한국에 있는 PC가 scripts/collect_kr_flows.py로 받아 push하고,
 # 주간 갱신 작업은 새로 받을 수 있으면 이어 받고, 못 받으면 커밋된 파일을 그대로 쓴다.
 KR_FLOWS_DIR = "data/kr_flows"
@@ -227,6 +199,89 @@ def _warn_if_stale(name: str, last: pd.Timestamp, end: str) -> None:
     if lag > KR_FLOWS_STALE_DAYS:
         print(f"[Warning] {name} 데이터가 {last:%Y-%m-%d}까지만 있습니다({lag}일 경과) — "
               "PC 수집(scripts/collect_kr_flows.py)이 돌았는지 확인하세요.")
+
+
+VKOSPI_PATH = os.path.join(KR_FLOWS_DIR, "vkospi.csv")
+INVESTING_VKOSPI_ID = 956761  # investing.com 'KOSPI Volatility'(KSVKOSPI) instrument id
+
+
+def update_vkospi_investing(end: str, path: str = VKOSPI_PATH) -> pd.Series:
+    """VKOSPI 일별 종가를 investing.com 차트 API에서 받아 path CSV에 이어 붙인다.
+    KRX가 VKOSPI 시세를 로그인 뒤에만 주기 때문에 investing.com(2013-08-06부터 제공)을 쓴다.
+    1년 단위로 요청하고(한 번에 받을 수 있는 행 수 제한), 기존 파일이 있으면 마지막 날짜
+    30일 전부터만 다시 받는다. 실패하면 예외를 올린다(호출부가 커밋된 파일로 대체)."""
+    import requests
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    have = (pd.read_csv(path, index_col=0, parse_dates=True)["vkospi"]
+            if os.path.exists(path) else pd.Series(dtype=float))
+    from_dt = have.index.max() - pd.Timedelta(days=30) if not have.empty else pd.Timestamp("2013-01-01")
+    end_dt = pd.to_datetime(end)
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                             "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+               "domain-id": "www", "Accept": "application/json"}
+    got = {}
+    for y in range(from_dt.year, end_dt.year + 1):
+        a = max(from_dt, pd.Timestamp(f"{y}-01-01")).strftime("%Y-%m-%d")
+        b = min(end_dt, pd.Timestamp(f"{y}-12-31")).strftime("%Y-%m-%d")
+        r = requests.get(f"https://api.investing.com/api/financialdata/historical/{INVESTING_VKOSPI_ID}",
+                         params={"start-date": a, "end-date": b, "time-frame": "Daily",
+                                 "add-missing-rows": "false"}, headers=headers, timeout=30)
+        r.raise_for_status()
+        for row in r.json().get("data") or []:
+            got[pd.Timestamp(row["rowDateTimestamp"][:10])] = float(row["last_closeRaw"])
+        time.sleep(0.3)
+    if not got:
+        raise ValueError("investing.com VKOSPI 응답이 비어 있습니다")
+    s = pd.concat([have, pd.Series(got)]) if not have.empty else pd.Series(got)
+    s = s[~s.index.duplicated(keep="last")].sort_index().rename("vkospi")
+    s.index.name = "date"
+    s.to_frame().to_csv(path)
+    return s
+
+
+def _kospi_realized_vol(start: str, end: str) -> pd.Series:
+    """KOSPI(^KS11) 20거래일 실현변동성(연율화, %). period2는 끝을 포함하도록 하루 뒤로."""
+    period1 = int(pd.to_datetime(start).timestamp())
+    period2 = int((pd.to_datetime(end) + pd.Timedelta(days=1)).timestamp())
+    close = fetch_yahoo_daily_close("%5EKS11", period1, period2)
+    if close.empty:
+        raise ValueError("Yahoo Finance에서 ^KS11 데이터를 받지 못했습니다")
+    log_ret = np.log(close / close.shift(1))
+    return (log_ret.rolling(window=20, min_periods=15).std() * np.sqrt(252) * 100).dropna()
+
+
+def fetch_vkospi(start: str, end: str) -> pd.Series:
+    """VKOSPI(KOSPI200 옵션 내재변동성) 실데이터 — 모건스탠리 원본의 VIX 자리와 같은 '수준'
+    지표(높을수록 패닉). 2026-12-15 사용자 결정으로 대용치(하락 변동성 충격)에서 교체.
+    - 2013-08-06 이후: investing.com 실제 VKOSPI(data/kr_flows/vkospi.csv, 못 받으면 그 파일).
+    - 그 이전(2008~2013-08): VKOSPI가 없어 KOSPI 20일 실현변동성에 겹치는 기간의
+      VKOSPI/실현변동성 중앙값 비율을 곱해 이어 붙인다.
+    참고: 2026년처럼 급등장에서도 옵션 프리미엄이 치솟으면 VKOSPI는 공포로 읽힌다."""
+    try:
+        try:
+            vk = update_vkospi_investing(end)
+            print("[Info] investing.com VKOSPI를 새로 받았습니다.")
+        except Exception as e:
+            if not os.path.exists(VKOSPI_PATH):
+                raise
+            print(f"[Info] investing.com 직접 조회 실패({type(e).__name__}) — 저장소의 {VKOSPI_PATH}를 씁니다.")
+            vk = pd.read_csv(VKOSPI_PATH, index_col=0, parse_dates=True)["vkospi"]
+        _warn_if_stale("VKOSPI", vk.index.max(), end)
+        try:
+            rv = _kospi_realized_vol(start, end)
+            both = pd.concat([vk, rv], axis=1, join="inner").dropna()
+            ratio = (both.iloc[:, 0] / both.iloc[:, 1]).median()
+            back = (rv.loc[rv.index < vk.index.min()] * ratio)
+            vk = pd.concat([back, vk])
+            print(f"[Info] VKOSPI 이전 구간({len(back)}일)은 실현변동성 x {ratio:.2f}로 이어 붙였습니다.")
+        except Exception as e:
+            print(f"[Warning] VKOSPI 이전 구간 보정 실패({e}) — 2013-08 이후만 씁니다.")
+        vk = vk.loc[(vk.index >= pd.to_datetime(start)) & (vk.index <= pd.to_datetime(end))]
+        print(f"[Info] Successfully loaded VKOSPI (~{vk.index.max():%Y-%m-%d}).")
+        return vk.rename("vkospi")
+    except Exception as e:
+        print(f"[Warning] Failed to load VKOSPI ({e}). Falling back to synthetic generator...")
+        return generate_synthetic_series("vkospi", start, end)
 
 
 def update_naver_investor_trend(end: str, start: str = START_DATE, path: str = NAVER_FLOWS_PATH) -> pd.DataFrame:
