@@ -570,7 +570,19 @@ def fetch_breadth_200ma_real(start: str, end: str) -> pd.Series:
     if panel.empty:
         raise RuntimeError("Yahoo Finance 종가 패널이 비어 있습니다")
 
-    ma200 = panel.rolling(window=BREADTH_MA_WINDOW, min_periods=BREADTH_MA_WINDOW).mean()
+    # 2026-12-15 수정: Yahoo가 일부 종목에만 가짜 거래일 행을 줄 때가 있다(2025-09-19는
+    # 934종목 중 2종목만 가격이 있었음). 그 한 행 때문에 이후 200거래일 동안 거의 모든 종목의
+    # 창(window)에 결측이 끼어 min_periods=200을 못 채워, 200일선 상회 비율이 1~2종목으로
+    # 계산됐다(2026-01·05·06이 0%로 나와 지수를 크게 끌어내림). 직전 20거래일 최대 종목 수의
+    # 절반도 안 되는 날(가짜 행·당일 미완성 행)은 패널에서 빼고, 종목별 결측 몇 개는 허용한다.
+    n_priced = panel.notna().sum(axis=1)
+    usual = n_priced.rolling(20, min_periods=1).max()
+    dropped = panel.index[n_priced < usual * 0.5]
+    if len(dropped):
+        print(f"[Info] 200일선: 종목 수가 너무 적은 {len(dropped)}일 제외 "
+              f"({', '.join(d.strftime('%Y-%m-%d') for d in dropped[-5:])})")
+    panel = panel.drop(index=dropped)
+    ma200 = panel.rolling(window=BREADTH_MA_WINDOW, min_periods=int(BREADTH_MA_WINDOW * 0.9)).mean()
     above = panel > ma200  # NaN 비교는 자동으로 False라 결측치는 분자에서 자연히 제외됨
     valid_count = (ma200.notna() & panel.notna()).sum(axis=1)
     breadth = above.sum(axis=1) / valid_count.replace(0, np.nan)
