@@ -23,6 +23,7 @@ KOSPI Capitulation Index (프로토타입)
       (네이버금융/야후파이낸스/TradingView/Investing.com 모두 확인함). 대신 KOSPI 지수
       (Yahoo Finance `^KS11`) 실현변동성을 대용치로 썼으나, 2026-12-15부터 investing.com의
       실제 VKOSPI(2013-08 이후)로 교체. 그 이전 구간만 실현변동성을 비율 보정해 잇는다.
+      VKOSPI에는 KOSPI 20일 수익률 방향을 곱한다(오르는 중의 높은 VKOSPI = 과열).
     - 개인 순매도 강도: Npay 증권 모바일 API `m.stock.naver.com/api/index/KOSPI/trend`
       (날짜별 1회 호출, 2008년부터). 예전 `investorDealTrendDay.naver`는 2026-12에 410으로
       폐지돼 교체함(2026-12-15). 기타법인은 이 API에 없어 개인·외국인·기관계만 쓴다.
@@ -239,24 +240,32 @@ def update_vkospi_investing(end: str, path: str = VKOSPI_PATH) -> pd.Series:
     return s
 
 
-def _kospi_realized_vol(start: str, end: str) -> pd.Series:
-    """KOSPI(^KS11) 20거래일 실현변동성(연율화, %). period2는 끝을 포함하도록 하루 뒤로."""
+VKOSPI_DIRECTION_SCALE = 0.05  # KOSPI 20일 로그수익률 5%에서 방향 가중치가 약 ±0.76
+
+
+def _kospi_close(start: str, end: str) -> pd.Series:
+    """KOSPI(^KS11) 일별 종가. Yahoo period2는 끝을 포함하지 않아 하루 뒤로 잡는다."""
     period1 = int(pd.to_datetime(start).timestamp())
     period2 = int((pd.to_datetime(end) + pd.Timedelta(days=1)).timestamp())
     close = fetch_yahoo_daily_close("%5EKS11", period1, period2)
     if close.empty:
         raise ValueError("Yahoo Finance에서 ^KS11 데이터를 받지 못했습니다")
-    log_ret = np.log(close / close.shift(1))
-    return (log_ret.rolling(window=20, min_periods=15).std() * np.sqrt(252) * 100).dropna()
+    return close
 
 
 def fetch_vkospi(start: str, end: str) -> pd.Series:
-    """VKOSPI(KOSPI200 옵션 내재변동성) 실데이터 — 모건스탠리 원본의 VIX 자리와 같은 '수준'
-    지표(높을수록 패닉). 2026-12-15 사용자 결정으로 대용치(하락 변동성 충격)에서 교체.
-    - 2013-08-06 이후: investing.com 실제 VKOSPI(data/kr_flows/vkospi.csv, 못 받으면 그 파일).
-    - 그 이전(2008~2013-08): VKOSPI가 없어 KOSPI 20일 실현변동성에 겹치는 기간의
-      VKOSPI/실현변동성 중앙값 비율을 곱해 이어 붙인다.
-    참고: 2026년처럼 급등장에서도 옵션 프리미엄이 치솟으면 VKOSPI는 공포로 읽힌다."""
+    """방향을 반영한 VKOSPI = VKOSPI x (-tanh(KOSPI 20일 로그수익률 / 5%)). 높을수록 패닉.
+
+    VKOSPI가 높다는 것만으로는 공포인지 과열인지 갈리지 않는다. 급락장의 풋 수요(2020-03,
+    2024-08)뿐 아니라 급등장의 콜 수요(2026-05 VKOSPI 69, KOSPI +28%)에도 치솟는다. 그래서
+    2026-12-15부터(사용자 결정) KOSPI가 내리는 중이면 패닉, 오르는 중이면 과열 쪽으로 부호를
+    준다 — 모건스탠리 원본(VIX 수준 그대로)과 다른 한국형 수정. tanh로 방향 전환을 완만하게
+    해 보합 구간에서 부호가 튀지 않게 했다. 확인: 2026-05 +3.5, 2026-07 -3.5, 2020-03 -4,
+    2021-01(과열기) +2.2 (표시 부호 기준, 음수=항복).
+
+    - VKOSPI: 2013-08-06 이후 investing.com 실데이터(data/kr_flows/vkospi.csv, 못 받으면 그 파일).
+      그 이전(2008~2013-08)은 KOSPI 20일 실현변동성에 겹치는 기간의 VKOSPI/실현변동성
+      중앙값 비율을 곱해 이어 붙인다."""
     try:
         try:
             vk = update_vkospi_investing(end)
@@ -267,18 +276,22 @@ def fetch_vkospi(start: str, end: str) -> pd.Series:
             print(f"[Info] investing.com 직접 조회 실패({type(e).__name__}) — 저장소의 {VKOSPI_PATH}를 씁니다.")
             vk = pd.read_csv(VKOSPI_PATH, index_col=0, parse_dates=True)["vkospi"]
         _warn_if_stale("VKOSPI", vk.index.max(), end)
-        try:
-            rv = _kospi_realized_vol(start, end)
-            both = pd.concat([vk, rv], axis=1, join="inner").dropna()
-            ratio = (both.iloc[:, 0] / both.iloc[:, 1]).median()
-            back = (rv.loc[rv.index < vk.index.min()] * ratio)
-            vk = pd.concat([back, vk])
-            print(f"[Info] VKOSPI 이전 구간({len(back)}일)은 실현변동성 x {ratio:.2f}로 이어 붙였습니다.")
-        except Exception as e:
-            print(f"[Warning] VKOSPI 이전 구간 보정 실패({e}) — 2013-08 이후만 씁니다.")
-        vk = vk.loc[(vk.index >= pd.to_datetime(start)) & (vk.index <= pd.to_datetime(end))]
-        print(f"[Info] Successfully loaded VKOSPI (~{vk.index.max():%Y-%m-%d}).")
-        return vk.rename("vkospi")
+        lookback = (pd.to_datetime(start) - pd.tseries.offsets.BDay(40)).strftime("%Y%m%d")
+        close = _kospi_close(lookback, end)
+        log_ret = np.log(close / close.shift(1))
+        rv = (log_ret.rolling(window=20, min_periods=15).std() * np.sqrt(252) * 100).dropna()
+        both = pd.concat([vk, rv], axis=1, join="inner").dropna()
+        ratio = (both.iloc[:, 0] / both.iloc[:, 1]).median()
+        back = rv.loc[rv.index < vk.index.min()] * ratio
+        vk = pd.concat([back, vk])
+        print(f"[Info] VKOSPI 이전 구간({len(back)}일)은 실현변동성 x {ratio:.2f}로 이어 붙였습니다.")
+        r20 = np.log(close / close.shift(20))
+        df = pd.concat([vk.rename("vk"), r20.rename("r20")], axis=1).dropna()
+        directional = df["vk"] * -np.tanh(df["r20"] / VKOSPI_DIRECTION_SCALE)
+        directional = directional.loc[(directional.index >= pd.to_datetime(start)) &
+                                      (directional.index <= pd.to_datetime(end))]
+        print(f"[Info] Successfully loaded direction-aware VKOSPI (~{directional.index.max():%Y-%m-%d}).")
+        return directional.rename("vkospi")
     except Exception as e:
         print(f"[Warning] Failed to load VKOSPI ({e}). Falling back to synthetic generator...")
         return generate_synthetic_series("vkospi", start, end)
