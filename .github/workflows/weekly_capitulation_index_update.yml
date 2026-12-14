@@ -6,6 +6,10 @@ on:
     # 리샘플이라, 지난주 마지막 거래일(금요일) 데이터가 확정된 뒤 월요일 아침에 갱신한다.
     - cron: '0 22 * * 0'
   workflow_dispatch: {}
+  # 한국 PC(scripts/collect_kr_flows.py)가 수급 원자료를 push하면 바로 지수를 다시 계산한다.
+  push:
+    branches: [main]
+    paths: ['data/kr_flows/**']
 
 permissions:
   contents: write
@@ -47,10 +51,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/capitulation_snapshot.json
+          git add public/data/capitulation_snapshot.json data/kr_flows
           if git diff --cached --quiet; then
             echo "변경된 내용 없음, 커밋 생략"
           else
             git commit -m "KOSPI Capitulation Index 주간 자동 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d')"
+            git pull -q --rebase origin main
             git push
           fi

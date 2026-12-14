@@ -22,12 +22,14 @@ KOSPI Capitulation Index (프로토타입)
     - VKOSPI(내재변동성) 자체는 KRX가 산출을 독점하고 있어 무료로 구할 수 있는 곳이 없음
       (네이버금융/야후파이낸스/TradingView/Investing.com 모두 확인함). 대신 KOSPI 지수
       (Yahoo Finance `^KS11`) 일별수익률로 만든 "하락 충격"(20거래일 하방 변동성 ÷ 1년 실현변동성, 로그)을 대용치로 사용(2026-12-15부터, 이전엔 20일 실현변동성).
-    - 개인 순매도 강도: 네이버금융 `investorDealTrendDay.naver`(KOSPI 일자별 투자자
-      순매수, 2006년 이후 존재, 로그인 불필요) — page 파라미터로 페이지네이션되어 있어
-      구간을 덮을 때까지 순차 조회.
-    - 신용융자 잔고 증감률: 금융투자협회(KOFIA) `freesis.kofia.or.kr`(KRX와 무관한 별도
-      자율규제기구) '신용공여 잔고 추이' 통계 — 세션/로그인 없이 단일 POST 요청으로 조회
-      기간 전체를 한 번에 받을 수 있음(2026-08-20 확인).
+    - 개인 순매도 강도: Npay 증권 모바일 API `m.stock.naver.com/api/index/KOSPI/trend`
+      (날짜별 1회 호출, 2008년부터). 예전 `investorDealTrendDay.naver`는 2026-12에 410으로
+      폐지돼 교체함(2026-12-15). 기타법인은 이 API에 없어 개인·외국인·기관계만 쓴다.
+    - 신용융자 잔고 증감률: 금융투자협회(KOFIA) `freesis.kofia.or.kr` '신용공여 잔고 추이'
+      (로그인 없이 단일 POST). 해외 IP(GitHub Actions)는 접속이 막혀 있다.
+    - 두 원자료는 data/kr_flows/*.csv 로 저장소에 커밋한다. 한국 PC의
+      scripts/collect_kr_flows.py 가 매주 이어 받아 push하고, 이 스크립트는 새로 받을 수
+      없으면 커밋된 파일을 쓴다(2026-08 ~ 2026-12 주간 갱신은 두 지표 모두 synthetic이었음).
   - `ECOS_API_KEY`는 `.env`에 넣으면 자동 인식.
 - 필요 패키지: pandas, numpy, requests, matplotlib, python-dotenv (pykrx 불필요 — 2026-08-20
   KRX 의존 제거)
@@ -211,125 +213,138 @@ def fetch_vkospi(start: str, end: str) -> pd.Series:
         return generate_synthetic_series("vkospi", start, end)
 
 
-def fetch_individual_sell_pressure(start: str, end: str) -> pd.Series:
-    """개인 순매도 강도 = -(개인 순매수대금) / (개인+외국인+기관계+기타법인 순매수대금의 절대값 합).
-    값이 클수록(개인이 강하게 순매도) 패닉 신호로 해석.
-    소스: 네이버금융 `investorDealTrendDay.naver`(KOSPI 일자별 투자자 순매수, 억원 단위,
-    2006년 이후 데이터 존재 확인, KRX 로그인 불필요) — page 파라미터로 10행씩 과거로
-    페이지네이션되어 있어 요청 기간을 덮을 때까지 순차 조회한다.
+# 개인 순매도 강도·신용융자 잔고 원자료는 저장소에 커밋해 둔다(data/kr_flows). 금융투자협회는
+# 해외(GitHub Actions) 접속을 막아서 한국에 있는 PC가 scripts/collect_kr_flows.py로 받아 push하고,
+# 주간 갱신 작업은 새로 받을 수 있으면 이어 받고, 못 받으면 커밋된 파일을 그대로 쓴다.
+KR_FLOWS_DIR = "data/kr_flows"
+NAVER_FLOWS_PATH = os.path.join(KR_FLOWS_DIR, "naver_investor_trend.csv")
+KOFIA_CREDIT_PATH = os.path.join(KR_FLOWS_DIR, "kofia_credit_balance.csv")
+KR_FLOWS_STALE_DAYS = 10
 
-    캐시가 요청 시작일을 덮고 있으면(=이미 전체 히스토리를 한 번 받아둔 상태) 캐시 마지막
-    날짜 다음날부터 요청 종료일까지만 새로 페이지네이션해서 이어붙인다 — 주간 자동 갱신처럼
-    end만 매번 앞으로 이동하는 경우 매번 2008년부터 460+페이지를 다시 긁는 걸 방지한다.
-    캐시가 아예 없거나 캐시 시작일이 요청 시작일보다 늦으면 전체 기간을 새로 받는다."""
-    cache_path = os.path.join(KRX_CACHE_DIR, "naver_investor_trend.csv")
-    os.makedirs(KRX_CACHE_DIR, exist_ok=True)
+
+def _warn_if_stale(name: str, last: pd.Timestamp, end: str) -> None:
+    lag = (pd.to_datetime(end) - last).days
+    if lag > KR_FLOWS_STALE_DAYS:
+        print(f"[Warning] {name} 데이터가 {last:%Y-%m-%d}까지만 있습니다({lag}일 경과) — "
+              "PC 수집(scripts/collect_kr_flows.py)이 돌았는지 확인하세요.")
+
+
+def update_naver_investor_trend(end: str, start: str = START_DATE, path: str = NAVER_FLOWS_PATH) -> pd.DataFrame:
+    """KOSPI 일자별 투자자 순매수(억원)를 path CSV에 이어 받는다.
+    소스: Npay 증권 모바일 API `m.stock.naver.com/api/index/KOSPI/trend?bizdate=YYYYMMDD`
+    (하루 1회 호출, 2008년부터 확인). 예전 소스 finance.naver.com/sise/investorDealTrendDay.naver
+    는 2026-12 기준 410("더 이상 제공되지 않습니다")이라 교체함. 이 API에는 기타법인이 없어
+    개인·외국인·기관계 3개만 받는다. 휴장일은 세 값이 모두 0으로 와서 저장하지 않는다.
+    호출이 실패하면 거기서 멈추고 그때까지 받은 것만 저장한다."""
+    import requests
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    have = pd.read_csv(path, index_col=0, parse_dates=True) if os.path.exists(path) else pd.DataFrame()
     start_dt, end_dt = pd.to_datetime(start), pd.to_datetime(end)
+    if not have.empty and have.index.min() <= start_dt + pd.Timedelta(days=7):
+        from_dt = have.index.max() + pd.Timedelta(days=1)
+    else:
+        from_dt = start_dt
+    days = pd.bdate_range(from_dt, end_dt)
+    if len(days):
+        print(f"[Info] 네이버 투자자 순매수 {from_dt:%Y-%m-%d}~{end_dt:%Y-%m-%d} 조회({len(days)}영업일)")
+    rows, sess = {}, requests.Session()
+    sess.headers["User-Agent"] = "Mozilla/5.0"
 
-    cached = pd.DataFrame()
-    if os.path.exists(cache_path):
-        cached = pd.read_csv(cache_path, index_col=0, parse_dates=True)
-
-    def _pressure_from(df: pd.DataFrame) -> pd.Series:
-        net_indiv = df["indiv"]
-        total_value = df[["indiv", "foreign", "inst", "other_corp"]].abs().sum(axis=1)
-        return (-(net_indiv / total_value)).rename("sell_pressure")
-
-    covers_start = not cached.empty and cached.index.min() <= start_dt
-    if covers_start and cached.index.max() >= end_dt:
-        print("[Info] 네이버금융 투자자 순매수 캐시를 재사용합니다(요청 범위 전체 커버).")
-        return _pressure_from(cached.loc[(cached.index >= start_dt) & (cached.index <= end_dt)])
-
-    fetch_from_dt = (cached.index.max() + pd.Timedelta(days=1)) if covers_start else start_dt
-    if covers_start:
-        print(f"[Info] 네이버금융 투자자 순매수를 {fetch_from_dt.strftime('%Y-%m-%d')}부터 증분 조회합니다.")
+    def _num(v: str) -> float:
+        return float(str(v).replace(",", "").replace("+", ""))
 
     try:
-        import re
-        import requests
-        headers = {"User-Agent": "Mozilla/5.0"}
-        url = "https://finance.naver.com/sise/investorDealTrendDay.naver"
-        bizdate = end_dt.strftime("%Y%m%d")
-        row_pattern = re.compile(
-            r'<td class="date2">([\d.]+)</td>((?:\s*<td class="rate_\w+3">-?[\d,]+</td>){10})'
-        )
-        rows = {}
-        page = 1
-        max_pages = 2000  # 안전장치(무한루프 방지) — 실제로는 fetch_from_dt 도달 시 훨씬 먼저 중단됨
-        while page <= max_pages:
-            r = requests.get(url, headers=headers, params={"bizdate": bizdate, "sosok": "01", "page": page}, timeout=15)
-            r.encoding = "euc-kr"
-            matches = row_pattern.findall(r.text)
-            if not matches:
-                break
-            reached_cutoff = False
-            for date_str, values_html in matches:
-                d = pd.to_datetime(date_str, format="%y.%m.%d")
-                if d > end_dt:
-                    continue
-                if d < fetch_from_dt:
-                    reached_cutoff = True
-                    continue
-                nums = [float(v.replace(",", "")) for v in re.findall(r">(-?[\d,]+)<", values_html)]
-                # 열 순서: 개인, 외국인, 기관계, (기관 세부 6개 — 미사용), 기타법인
-                rows[d] = {"indiv": nums[0], "foreign": nums[1], "inst": nums[2], "other_corp": nums[9]}
-            if reached_cutoff:
-                break
-            page += 1
-            time.sleep(0.15)
-            if page % 100 == 0:
-                print(f"[Info] 네이버금융 투자자 순매수 {page}페이지 조회 중...")
-
-        if not rows and not covers_start:
-            raise RuntimeError("네이버금융에서 투자자 순매수 데이터를 받지 못했습니다")
-
-        new_df = pd.DataFrame.from_dict(rows, orient="index").sort_index()
-        combined = pd.concat([cached, new_df]) if not cached.empty else new_df
-        combined = combined[~combined.index.duplicated(keep="last")].sort_index()
-        combined.to_csv(cache_path)
-
-        result_df = combined.loc[(combined.index >= start_dt) & (combined.index <= end_dt)]
-        if result_df.empty:
-            raise RuntimeError("네이버금융 투자자 순매수 결과가 비어 있습니다")
-        print(f"[Info] Successfully fetched Individual Sell Pressure from Naver Finance ({len(new_df)}건 신규).")
-        return _pressure_from(result_df)
+        for i, d in enumerate(days, 1):
+            r = sess.get("https://m.stock.naver.com/api/index/KOSPI/trend",
+                         params={"bizdate": d.strftime("%Y%m%d")}, timeout=15)
+            r.raise_for_status()
+            j = r.json()
+            vals = (_num(j["personalValue"]), _num(j["foreignValue"]), _num(j["institutionalValue"]))
+            if any(vals) and j.get("bizdate") == d.strftime("%Y%m%d"):
+                rows[d] = dict(zip(("indiv", "foreign", "inst"), vals))
+            if i % 250 == 0:
+                print(f"[Info] 네이버 투자자 순매수 {i}/{len(days)} ...")
+            time.sleep(0.05)
     except Exception as e:
-        print(f"[Warning] Failed to fetch Sell Pressure via Naver Finance ({e}). Falling back to synthetic generator...")
+        print(f"[Warning] 네이버 투자자 순매수 조회 중단({e}) — {len(rows)}일치만 추가합니다.")
+    if rows:
+        new = pd.DataFrame.from_dict(rows, orient="index")
+        have = pd.concat([have, new]) if not have.empty else new
+        have = have[~have.index.duplicated(keep="last")].sort_index()
+        have.index.name = "date"
+        have[["indiv", "foreign", "inst"]].to_csv(path)
+    return have
+
+
+def fetch_individual_sell_pressure(start: str, end: str) -> pd.Series:
+    """개인 순매도 강도 = -(개인 순매수) / (|개인|+|외국인|+|기관계| 순매수).
+    값이 클수록(개인이 강하게 순매도) 패닉 신호. 원자료는 data/kr_flows/naver_investor_trend.csv."""
+    try:
+        df = update_naver_investor_trend(end, start)
+        df = df.loc[(df.index >= pd.to_datetime(start)) & (df.index <= pd.to_datetime(end))]
+        if df.empty:
+            raise RuntimeError("투자자 순매수 데이터가 없습니다")
+        _warn_if_stale("개인 순매도 강도", df.index.max(), end)
+        total = df[["indiv", "foreign", "inst"]].abs().sum(axis=1).replace(0, np.nan)
+        print(f"[Info] Successfully loaded Individual Sell Pressure ({len(df)}일, ~{df.index.max():%Y-%m-%d}).")
+        return (-(df["indiv"] / total)).dropna().rename("sell_pressure")
+    except Exception as e:
+        print(f"[Warning] Failed to fetch Sell Pressure ({e}). Falling back to synthetic generator...")
         return generate_synthetic_series("sell_pressure", start, end)
+
+
+def update_kofia_credit_balance(end: str, start: str = START_DATE, path: str = KOFIA_CREDIT_PATH) -> pd.Series:
+    """신용거래융자 잔고(유가증권시장, 백만원)를 path CSV에 이어 받는다.
+    소스: 금융투자협회 프리시스 '신용공여 잔고 추이'(로그인 없이 단일 POST). 해외 IP는 접속이
+    막혀(GitHub Actions에서 연결 시간 초과) 실패하면 예외를 그대로 올린다."""
+    import requests
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    have = (pd.read_csv(path, index_col=0, parse_dates=True)["credit_balance"]
+            if os.path.exists(path) else pd.Series(dtype=float))
+    from_dt = (have.index.max() - pd.Timedelta(days=30)) if not have.empty else \
+        pd.to_datetime(start) - pd.tseries.offsets.BDay(10)
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Content-Type": "application/json",
+        "Referer": "https://freesis.kofia.or.kr/stat/FreeSIS.do?parentDivId=MSIS10000000000000&serviceId=STATSCU0100000070",
+    }
+    body = {"dmSearch": {"tmpV40": "1000000", "tmpV41": "1", "tmpV1": "D",
+                          "tmpV45": from_dt.strftime("%Y%m%d"), "tmpV46": pd.to_datetime(end).strftime("%Y%m%d"),
+                          "OBJ_NM": "STATSCU0100000070BO"}}
+    r = requests.post("https://freesis.kofia.or.kr/meta/getMetaDataList.do",
+                      headers=headers, data=json.dumps(body), timeout=30)
+    r.raise_for_status()
+    ds1 = r.json().get("ds1") or []
+    if not ds1:
+        raise ValueError("KOFIA 응답에 데이터가 없습니다")
+    # TMPV1=날짜, TMPV3=신용거래융자 잔고(유가증권/KOSPI, 백만원)
+    new = pd.Series({pd.to_datetime(row["TMPV1"], format="%Y%m%d"): float(row["TMPV3"]) for row in ds1})
+    s = pd.concat([have, new]) if not have.empty else new
+    s = s[~s.index.duplicated(keep="last")].sort_index().rename("credit_balance")
+    s.index.name = "date"
+    s.to_frame().to_csv(path)
+    return s
 
 
 def fetch_credit_balance_growth(start: str, end: str) -> pd.Series:
     """신용융자 잔고 증감률(5거래일 전 대비 %, 패닉 방향으로 부호반전: 급감=패닉=양수).
-    소스: 금융투자협회(KOFIA) 프리시스(freesis.kofia.or.kr) '신용공여 잔고 추이' —
-    KRX가 아닌 별도 기관(자율규제기구)이며, 세션/로그인 없이 단일 POST 요청으로 조회
-    기간 전체(2008~현재)를 한 번에 받을 수 있음을 확인함(2026-08-20)."""
+    원자료는 data/kr_flows/kofia_credit_balance.csv — 새로 받지 못하면(해외 IP) 커밋된 파일을 쓴다."""
     try:
-        import requests
-        # 5거래일 pct_change 계산을 위해 조회 시작일보다 앞선 구간을 더 당겨서 요청
-        lookback_start = (pd.to_datetime(start) - pd.tseries.offsets.BDay(10)).strftime("%Y%m%d")
-        end_fmt = pd.to_datetime(end).strftime("%Y%m%d")
-        headers = {
-            "User-Agent": "Mozilla/5.0",
-            "Content-Type": "application/json",
-            "Referer": "https://freesis.kofia.or.kr/stat/FreeSIS.do?parentDivId=MSIS10000000000000&serviceId=STATSCU0100000070",
-        }
-        body = {"dmSearch": {"tmpV40": "1000000", "tmpV41": "1", "tmpV1": "D",
-                              "tmpV45": lookback_start, "tmpV46": end_fmt, "OBJ_NM": "STATSCU0100000070BO"}}
-        r = requests.post("https://freesis.kofia.or.kr/meta/getMetaDataList.do",
-                           headers=headers, data=json.dumps(body), timeout=30)
-        r.raise_for_status()
-        ds1 = r.json().get("ds1") or []
-        if not ds1:
-            raise ValueError("KOFIA 응답에 데이터가 없습니다")
-        # TMPV1=날짜, TMPV3=신용거래융자 잔고(유가증권/KOSPI, 백만원)
-        s = pd.Series(
-            {pd.to_datetime(row["TMPV1"], format="%Y%m%d"): row["TMPV3"] for row in ds1}
-        ).sort_index()
-        growth = -(s.pct_change(5) * 100)
-        print("[Info] Successfully fetched Credit Balance Growth from KOFIA.")
+        try:
+            s = update_kofia_credit_balance(end, start)
+            print("[Info] KOFIA 신용융자 잔고를 새로 받았습니다.")
+        except Exception as e:
+            if not os.path.exists(KOFIA_CREDIT_PATH):
+                raise
+            print(f"[Info] KOFIA 직접 조회 실패({type(e).__name__}) — 저장소의 {KOFIA_CREDIT_PATH}를 씁니다.")
+            s = pd.read_csv(KOFIA_CREDIT_PATH, index_col=0, parse_dates=True)["credit_balance"]
+        _warn_if_stale("신용융자 잔고", s.index.max(), end)
+        growth = -(s.pct_change(5, fill_method=None) * 100)
+        growth = growth.loc[growth.index >= pd.to_datetime(start)]
+        print(f"[Info] Successfully loaded Credit Balance Growth (~{s.index.max():%Y-%m-%d}).")
         return growth.dropna().rename("credit_growth")
     except Exception as e:
-        print(f"[Warning] Failed to fetch Credit Balance Growth via KOFIA ({e}). Falling back to synthetic generator...")
+        print(f"[Warning] Failed to fetch Credit Balance Growth ({e}). Falling back to synthetic generator...")
         return generate_synthetic_series("credit_growth", start, end)
 
 
