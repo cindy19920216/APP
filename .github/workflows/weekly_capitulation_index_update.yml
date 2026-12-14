@@ -21,7 +21,7 @@ jobs:
           python-version: '3.12'
 
       - name: 의존성 설치
-        run: pip install pandas numpy requests matplotlib python-dotenv FinanceDataReader
+        run: pip install pandas numpy requests matplotlib python-dotenv finance-datareader
 
       # outputs/는 .gitignore 대상이라 커밋으로는 실행 간에 안 남는다 — Yahoo/네이버금융
       # 원시 데이터 캐시(outputs/krx_cache)를 actions/cache로 대신 보존해서, 매주 END_DATE만
