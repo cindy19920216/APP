@@ -6,6 +6,7 @@ import SignalTab from '@/components/SignalTab';
 import CompanyTab from '@/components/CompanyTab';
 import MarketBoard from '@/components/MarketBoard';
 import useApi from '@/lib/useApi';
+import useBackLayer from '@/lib/useBackLayer';
 import { kospiWeather } from '@/lib/weather';
 
 // ── 샘플 데이터: 추후 API로 교체 ─────────────────────────────
@@ -33,6 +34,8 @@ export default function Home() {
   const [tab, setTab] = useState('home');
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState<any>(null);
+  // 홈이 아닌 탭에서 휴대폰 뒤로가기 → 홈
+  useBackLayer(tab !== 'home', () => setTab('home'), 0);
   const [marketView, setMarketView] = useState('earn'); // 시장 탭을 어느 세부 화면으로 열지 ('탭:화면' 형식의 go로 지정)
   // KOSPI 기상도: 코스피 일봉으로 오늘의 시장 날씨
   const kospi = useApi('/api/index-history?market=kospi');

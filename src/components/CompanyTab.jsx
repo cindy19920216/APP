@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useMemo, useState } from 'react';
+import useBackLayer from '../lib/useBackLayer';
 import { Back, Pct } from './ui';
 import { LinesChart, BarsChart, thin } from './MarketCharts';
 import { Pills, Info, ChartCard, Empty } from './MarketTab';
@@ -484,6 +485,9 @@ export default function CompanyTab({ initial }) {
   // 테마 상세: { no, name }. 기업 상세에서 뒤로 가면 테마로 돌아간다
   const [theme, setTheme] = useState(initial?.theme ?? null);
   const { recent, push, clear } = useRecent();
+  // 휴대폰 뒤로가기: 기업 상세 → (테마) → 기업 첫 화면
+  useBackLayer(!!theme, () => setTheme(null), 1);
+  useBackLayer(!!code, () => setCode(null), 2);
   const pick = (s) => { push(s); setCode(s.code); window.scrollTo(0, 0); };
   const openTheme = (t) => { setTheme({ no: t.no, name: t.name }); window.scrollTo(0, 0); };
   useEffect(() => { if (initial?.code) push(initial); }, []); // eslint-disable-line react-hooks/exhaustive-deps

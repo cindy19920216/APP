@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import useBackLayer from '../lib/useBackLayer';
 import { Back, Spark } from './ui';
 import PanicBoomScreen from './PanicBoomScreen';
 import { LinesChart, thin } from './MarketCharts';
@@ -132,6 +133,7 @@ function CapitulationScreen({ d, onBack }) {
 
 export default function SignalTab() {
   const [screen, setScreen] = useState('main');
+  useBackLayer(screen !== 'main', () => setScreen('main'), 1); // 휴대폰 뒤로가기로 상세 화면 닫기
   const pb = useApi('/api/boom-burst');
   const cap = useApi('/api/capitulation');
   if (screen === 'panic') return <PanicBoomScreen onBack={() => setScreen('main')} />;
