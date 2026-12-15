@@ -6,10 +6,11 @@ import { COMPOSITE_BOUNDS } from '@/lib/boomBurstBounds';
 export const dynamic = 'force-dynamic';
 
 // ── 경로 설정 ─────────────────────────────────────────────
-const DATA_DIR = process.env.INDEX_PYTHON_DATA_DIR
-  ?? path.join(process.cwd(), 'index-data');
-const WEIGHTS_FILE = process.env.INDEX_PYTHON_WEIGHTS_FILE
-  ?? path.join(process.cwd(), 'index-data', 'regression_weights.json');
+// 지수는 이 저장소의 GitHub Actions(monthly_economic_index_update.yml)가 매월 6일 index-data/에 갱신한다.
+// INDEX_PYTHON_DATA_DIR로 다른 폴더를 지정할 수도 있다.
+function pickDataDir(): string {
+  return process.env.INDEX_PYTHON_DATA_DIR ?? path.join(process.cwd(), 'index-data');
+}
 
 // ── 지표 설정 ─────────────────────────────────────────────
 const SERIES_CONFIG: Record<string, {
@@ -125,11 +126,15 @@ function fmtVal(v: number, sid: string): string {
 // ── 메인 ─────────────────────────────────────────────────
 export async function GET() {
   try {
+    const DATA_DIR = pickDataDir();
+    const WEIGHTS_FILE = path.join(process.cwd(), 'index-data', 'regression_weights.json');
+    let model: Record<string, unknown> = {};
     // 1. 회귀 가중치 로드
     const weights: Record<string, number> = {};
     if (fs.existsSync(WEIGHTS_FILE)) {
       const wj = JSON.parse(fs.readFileSync(WEIGHTS_FILE, 'utf-8'));
       Object.assign(weights, wj.weights ?? {});
+      model = { method: wj.method, updated: wj.updated, r2: wj.r_squared, oosR2: wj.oos_r_squared, nObs: wj.n_obs };
     } else {
       // 가중치 파일이 없으면 동일가중
       for (const sid of Object.keys(SERIES_CONFIG)) weights[sid] = 100 / Object.keys(SERIES_CONFIG).length;
@@ -154,7 +159,7 @@ export async function GET() {
         name: string; value: string; note: string; level: string;
         status: string; percentile: number; unit: string;
         history: { date: string; value: number }[];
-        panicUp: boolean;
+        panicUp: boolean; sid: string; weight: number;
       }[];
     }[] = [];
 
@@ -197,6 +202,8 @@ export async function GET() {
           unit:       cfg.unit,
           history:    data,
           panicUp:    cfg.panicUp,
+          sid,
+          weight:     weights[sid] ?? 0,
         });
       }
       if (items.length > 0) indicators.push({ category: cat, icon, items });
@@ -208,6 +215,7 @@ export async function GET() {
       compositeBounds: COMPOSITE_BOUNDS,
       indicators,
       chartData,
+      model,
       updatedAt: compositeHistory.length > 0
         ? compositeHistory[compositeHistory.length - 1].date.slice(0, 7)
         : new Date().toISOString().slice(0, 7),

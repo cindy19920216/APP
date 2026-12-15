@@ -71,3 +71,6 @@ __pycache__/
 !src/app/icon-192.png/route.tsx
 !src/app/icon-512.png/
 !src/app/icon-512.png/route.tsx
+
+# 로컬 디스크 캐시 (배포용 원자료는 cache-seed/에 커밋)
+/.cache
