@@ -1,0 +1,57 @@
+[
+  {
+    "runDate": "2026-12-16",
+    "charts": [
+      {
+        "title": "S&P 500 Index and Technical Score",
+        "titleKo": "S&P 500 지수 및 기술적 지표 점수",
+        "desc": "The S&P 500’s technical reading slipped to 27.16, back in oversold territory and raising the odds of a relief bounce.",
+        "descKo": "S&P 500의 기술적 지표 점수가 27.16으로 하락하며 다시 과매도 구간에 진입함에 따라 기술적 반등 가능성이 커지고 있다.",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-index-and-technical-score/",
+        "image": "/isabelnet-charts/2026-12-16/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Cumulative Return by December Trading Day, 10 Worst Starts Through Day 10 vs. 2026",
+        "titleKo": "12월 거래일별 S&P 500 누적 수익률: 최악의 출발 10위와 2026년 비교",
+        "desc": "A rough first 10 days hasn’t always spelled trouble for December: the S&P 500 rallied for the rest of the month in seven of its 10 worst starts.Thatgivesbullsareasontostayoptimistic.",
+        "descKo": "12월 초반 10일간의 부진이 항상 악재로 이어지지는 않았다. 과거 10번의 최악의 출발 사례 중 7번은 월말까지 S&P 500이 반등했으며, 이는 강세론자들에게 낙관론을 유지할 근거가 된다.",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-average-return-in-december/",
+        "image": "/isabelnet-charts/2026-12-16/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "GS Financial Conditions Index",
+        "titleKo": "골드만삭스 금융상황지수(GS FCI)",
+        "desc": "U.S. financial conditions have tightened in recent months, raising the risk of a drag on growth in 2027 if the pressure holds.",
+        "descKo": "최근 수개월간 미국 금융 여건이 긴축되면서, 이러한 압박이 지속될 경우 2027년 경제 성장에 부담으로 작용할 위험이 높아졌다.",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.isabelnet.com/fed-gs-u-s-financial-conditions-index/",
+        "image": "/isabelnet-charts/2026-12-16/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Insider Transactions Ratio",
+        "titleKo": "내부자 거래 비율",
+        "desc": "Last week’s selloff hasn’t rattled insiders. Buying and selling remain balanced, keeping the Insider Transactions Ratio in neutral territory.",
+        "descKo": "지난주 매도세에도 불구하고 기업 내부자들은 동요하지 않았다. 매수와 매도 규모가 균형을 유지하면서 내부자 거래 비율은 중립 구간을 지키고 있다.",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.isabelnet.com/insider-transactions-ratio/",
+        "image": "/isabelnet-charts/2026-12-16/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Performance – MCG & Tech Ratio to the Rest of the S&P 500",
+        "titleKo": "성과 분석: S&P 500 내 MCG 및 기술주 비중 비교",
+        "desc": "MCG & Tech remains deep below the bottom of its long-run trend channel relative to the rest of the S&P 500, with headwinds keeping pressure on the sector.",
+        "descKo": "MCG(메가캡 성장주) 및 기술주는 S&P 500 내 타 업종 대비 장기 추세 채널 하단을 크게 밑돌고 있으며, 지속적인 역풍이 해당 섹터에 부담을 주고 있다.",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.isabelnet.com/performance-of-sp-500-megacap-growth-stocks-vs-rest-of-sp-500/",
+        "image": "/isabelnet-charts/2026-12-16/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  }
+]
