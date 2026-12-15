@@ -53,8 +53,16 @@ function unzipFirst(buf: Buffer): Buffer {
 export async function corpCodes(key: string): Promise<Record<string, string>> {
   const hit = await readCache<Record<string, string>>('corpcodes.json', 7 * 86400000);
   if (hit) return hit;
-  const r = await fetch(`${API}/corpCode.xml?crtfc_key=${key}`, { cache: 'no-store' });
-  const buf = Buffer.from(await r.arrayBuffer());
+  // 회사코드 zip은 크고 해외 서버에서 느리다 — 받기가 실패하거나 30초를 넘기면 예전 파일을 그대로 쓴다
+  let buf: Buffer;
+  try {
+    const r = await fetch(`${API}/corpCode.xml?crtfc_key=${key}`, { cache: 'no-store', signal: AbortSignal.timeout(30000) });
+    buf = Buffer.from(await r.arrayBuffer());
+  } catch (e) {
+    const stale = await readCache<Record<string, string>>('corpcodes.json', Infinity);
+    if (stale) return stale;
+    throw e;
+  }
   if (buf.readUInt32LE(0) !== 0x04034b50) throw new Error(`corpCode: ${buf.toString('utf8').slice(0, 200)}`); // 키 오류면 zip 대신 메시지
   const xml = unzipFirst(buf).toString('utf8');
   const map: Record<string, string> = {};
