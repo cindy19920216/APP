@@ -5,6 +5,7 @@ import PanicBoomScreen from './PanicBoomScreen';
 import InstrumentChartScreen from './InstrumentChartScreen';
 import DesktopModal from './DesktopModal';
 import useIsDesktop from '@/hooks/useIsDesktop';
+import { COMPOSITE_BOUNDS } from '@/lib/boomBurstBounds';
 
 const FALLBACK_INDICES = [
   { name: 'S&P500',      value: '—', change: '—', up: true },
@@ -77,23 +78,24 @@ const FALLBACK_COMMODITIES = [
   { name: 'BTC',       value: '—', change: '—', up: true, icon: 'ti-currency-bitcoin', bg: '#2b1c0a', ic: '#F7931A' },
 ];
 
-// COMPOSITE_BOUNDS = [31, 47, 59, 68]
+// 구간 경계는 src/lib/boomBurstBounds.ts
+const [B1, B2, B3, B4] = COMPOSITE_BOUNDS;
 const SEG_COLORS = ['#E24B4A', '#E2844A', '#EF9F27', '#1D9E75', '#0f7a5c'];
-const SEGS = [[0, 31], [31, 47], [47, 59], [59, 68], [68, 100]];
+const SEGS = [[0, B1], [B1, B2], [B2, B3], [B3, B4], [B4, 100]];
 
 function getLevel(score) {
-  if (score <= 31) return { label: '위기', color: '#E24B4A' };
-  if (score <= 47) return { label: '둔화', color: '#E2844A' };
-  if (score <= 59) return { label: '중립', color: '#EF9F27' };
-  if (score <= 68) return { label: '호조', color: '#1D9E75' };
+  if (score <= B1) return { label: '위기', color: '#E24B4A' };
+  if (score <= B2) return { label: '둔화', color: '#E2844A' };
+  if (score <= B3) return { label: '중립', color: '#EF9F27' };
+  if (score <= B4) return { label: '호조', color: '#1D9E75' };
   return               { label: '과열', color: '#0f7a5c' };
 }
 
 function getSummaryMsg(score) {
-  if (score <= 31) return { emoji: '😱', text: '위기 구간이에요. 지금은 시장을 멀리하고 현금을 지키세요.' };
-  if (score <= 47) return { emoji: '😨', text: '둔화 구간이에요. 신중한 접근이 필요한 시점입니다.' };
-  if (score <= 59) return { emoji: '😐', text: '중립 구간이에요. 신중하게 분할 매수 전략을 고려해보세요.' };
-  if (score <= 68) return { emoji: '🤑', text: '호조 구간이에요. 시장이 달아오르고 있어요. 과열에 주의하세요.' };
+  if (score <= B1) return { emoji: '😱', text: '위기 구간이에요. 지금은 시장을 멀리하고 현금을 지키세요.' };
+  if (score <= B2) return { emoji: '😨', text: '둔화 구간이에요. 신중한 접근이 필요한 시점입니다.' };
+  if (score <= B3) return { emoji: '😐', text: '중립 구간이에요. 신중하게 분할 매수 전략을 고려해보세요.' };
+  if (score <= B4) return { emoji: '🤑', text: '호조 구간이에요. 시장이 달아오르고 있어요. 과열에 주의하세요.' };
   return               { emoji: '🚀', text: '과열 구간이에요. 고점 신호일 수 있으니 분할 매도를 고려하세요.' };
 }
 

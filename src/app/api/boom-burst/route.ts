@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import * as fs   from 'fs';
 import * as path from 'path';
+import { COMPOSITE_BOUNDS } from '@/lib/boomBurstBounds';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,22 +16,24 @@ const SERIES_CONFIG: Record<string, {
   name: string; panicUp: boolean; yoy: boolean;
   category: string; note: string; unit: string;
 }> = {
-  UMCSENT:  { name: '소비자신뢰지수',        panicUp: false, yoy: false, category: '실물 지표',   note: '낮을수록 위기',         unit: 'pt'  },
-  NEWORDER: { name: '기업 설비투자',          panicUp: false, yoy: true,  category: '실물 지표',   note: 'YoY% · 낮을수록 위기', unit: '%'   },
-  ICSA:     { name: '주간 실업수당 청구',     panicUp: true,  yoy: false, category: '실물 지표',   note: '높을수록 위기',         unit: '천건' },
-  T10Y2Y:   { name: '10Y-2Y 국채 스프레드',  panicUp: false, yoy: false, category: '금융 지표',   note: '음수 = 경기침체 신호', unit: '%p'  },
-  VIXCLS:   { name: 'VIX',                   panicUp: true,  yoy: false, category: '금융 지표',   note: '높을수록 불안↑',       unit: 'pt'  },
-  M2SL:     { name: 'M2 통화량',             panicUp: false, yoy: true,  category: '유동성·물가', note: 'YoY% · 낮을수록 위기', unit: '%'   },
-  MICH:     { name: '1년 기대 인플레이션',   panicUp: false, yoy: false, category: '유동성·물가', note: '낮을수록 위기',         unit: '%'   },
+  UMCSENT:  { name: '소비자신뢰지수',          panicUp: false, yoy: false, category: '실물 지표',   note: '낮을수록 위기',              unit: 'pt'  },
+  NEWORDER: { name: '기업 설비투자',            panicUp: false, yoy: true,  category: '실물 지표',   note: 'YoY% · 낮을수록 위기',      unit: '%'   },
+  ICSA:     { name: '주간 실업수당 청구',       panicUp: true,  yoy: false, category: '실물 지표',   note: '높을수록 위기',              unit: '건'  },
+  PERMIT:   { name: '건축허가',                 panicUp: false, yoy: true,  category: '실물 지표',   note: 'YoY% · 낮을수록 위기',      unit: '%'   },
+  AWHMAN:   { name: '제조업 주당 근로시간',     panicUp: false, yoy: true,  category: '실물 지표',   note: 'YoY% · 낮을수록 위기',      unit: '%'   },
+  BAA10Y:   { name: '회사채(Baa) 스프레드',     panicUp: true,  yoy: false, category: '금융 지표',   note: '높을수록 신용경색',          unit: '%p'  },
+  NFCI:     { name: '시카고연준 금융여건지수',  panicUp: true,  yoy: false, category: '금융 지표',   note: '0 초과 = 평균보다 긴축',     unit: ''    },
+  SP500:    { name: 'S&P500',                   panicUp: false, yoy: true,  category: '금융 지표',   note: 'YoY% · 낮을수록 위기',      unit: '%'   },
+  VIXCLS:   { name: 'VIX',                      panicUp: true,  yoy: false, category: '금융 지표',   note: '높을수록 불안↑',            unit: 'pt'  },
+  M2SL:     { name: 'M2 통화량',                panicUp: false, yoy: true,  category: '유동성',      note: 'YoY% · 낮을수록 위기',      unit: '%'   },
 };
 
 const CATEGORIES: Record<string, { icon: string; keys: string[] }> = {
-  '실물 지표':   { icon: 'ti-building-factory', keys: ['UMCSENT', 'NEWORDER', 'ICSA'] },
-  '금융 지표':   { icon: 'ti-chart-line',        keys: ['T10Y2Y', 'VIXCLS'] },
-  '유동성·물가': { icon: 'ti-coins',             keys: ['M2SL', 'MICH'] },
+  '실물 지표': { icon: 'ti-building-factory', keys: ['UMCSENT', 'NEWORDER', 'ICSA', 'PERMIT', 'AWHMAN'] },
+  '금융 지표': { icon: 'ti-chart-line',        keys: ['BAA10Y', 'NFCI', 'SP500', 'VIXCLS'] },
+  '유동성':    { icon: 'ti-coins',             keys: ['M2SL'] },
 };
 
-const COMPOSITE_BOUNDS = [31, 47, 59, 68];
 const ROLLING_MONTHS   = 20 * 12; // 240개월
 const MIN_PERIODS      = 12;
 const BASE_YEAR        = '1996-01-01';
@@ -128,11 +131,8 @@ export async function GET() {
       const wj = JSON.parse(fs.readFileSync(WEIGHTS_FILE, 'utf-8'));
       Object.assign(weights, wj.weights ?? {});
     } else {
-      // DEFAULT_WEIGHTS fallback
-      Object.assign(weights, {
-        UMCSENT: 7, NEWORDER: 25.2, ICSA: 28.6,
-        T10Y2Y: 6.4, VIXCLS: 5, M2SL: 15.8, MICH: 12,
-      });
+      // 가중치 파일이 없으면 동일가중
+      for (const sid of Object.keys(SERIES_CONFIG)) weights[sid] = 100 / Object.keys(SERIES_CONFIG).length;
     }
 
     // 2. 종합지수 시계열 (composite_index.csv — scripts/economic_index/update_index.py 출력)

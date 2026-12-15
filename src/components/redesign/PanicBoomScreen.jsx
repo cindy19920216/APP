@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import IndicatorDetailScreen from './IndicatorDetailScreen';
+import { COMPOSITE_BOUNDS } from '@/lib/boomBurstBounds';
 import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -12,13 +13,14 @@ import {
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Filler);
 
 // ─── 상수 ────────────────────────────────────────────────
-// COMPOSITE_BOUNDS = [31, 47, 59, 68] (scripts/economic_index/update_weights.py 분포 기준)
+// 구간 경계는 src/lib/boomBurstBounds.ts (scripts/economic_index/update_weights.py 분포 기준)
+const [B1, B2, B3, B4] = COMPOSITE_BOUNDS;
 const ZONE_COLORS = [
-  { from: 0,  to: 31, color: '#E24B4A', label: '위기' },
-  { from: 31, to: 47, color: '#E2844A', label: '둔화' },
-  { from: 47, to: 59, color: '#EF9F27', label: '중립' },
-  { from: 59, to: 68, color: '#1D9E75', label: '호조' },
-  { from: 68, to: 100, color: '#0f7a5c', label: '과열' },
+  { from: 0,  to: B1, color: '#E24B4A', label: '위기' },
+  { from: B1, to: B2, color: '#E2844A', label: '둔화' },
+  { from: B2, to: B3, color: '#EF9F27', label: '중립' },
+  { from: B3, to: B4, color: '#1D9E75', label: '호조' },
+  { from: B4, to: 100, color: '#0f7a5c', label: '과열' },
 ];
 const SEG_COLORS = ZONE_COLORS.map(z => z.color);
 const SEGS       = ZONE_COLORS.map(z => [z.from, z.to]);
@@ -46,10 +48,10 @@ function getZone(score) {
 
 
 function getSummaryMsg(score) {
-  if (score <= 31) return { emoji: '😱', text: '위기 구간이에요. 시장을 멀리하고 현금을 지키세요.' };
-  if (score <= 47) return { emoji: '😨', text: '둔화 구간이에요. 신중한 접근이 필요한 시점입니다.' };
-  if (score <= 59) return { emoji: '😐', text: '중립 구간이에요. 신중하게 분할 매수 전략을 고려해보세요.' };
-  if (score <= 68) return { emoji: '🤑', text: '호조 구간이에요. 시장이 달아오르고 있어요. 과열에 주의하세요.' };
+  if (score <= B1) return { emoji: '😱', text: '위기 구간이에요. 시장을 멀리하고 현금을 지키세요.' };
+  if (score <= B2) return { emoji: '😨', text: '둔화 구간이에요. 신중한 접근이 필요한 시점입니다.' };
+  if (score <= B3) return { emoji: '😐', text: '중립 구간이에요. 신중하게 분할 매수 전략을 고려해보세요.' };
+  if (score <= B4) return { emoji: '🤑', text: '호조 구간이에요. 시장이 달아오르고 있어요. 과열에 주의하세요.' };
   return               { emoji: '🚀', text: '과열 구간이에요. 고점 신호일 수 있으니 분할 매도를 고려하세요.' };
 }
 
@@ -125,10 +127,10 @@ function HistoryChart({ chartData, period }) {
 
   // 패닉-붐 구간 임계선 (COMPOSITE_BOUNDS 기준)
   const threshLines = [
-    { y: 31, label: '둔화', color: SEG_COLORS[1] },
-    { y: 47, label: '중립', color: SEG_COLORS[2] },
-    { y: 59, label: '호조', color: SEG_COLORS[3] },
-    { y: 68, label: '과열', color: SEG_COLORS[4] },
+    { y: B1, label: '둔화', color: SEG_COLORS[1] },
+    { y: B2, label: '중립', color: SEG_COLORS[2] },
+    { y: B3, label: '호조', color: SEG_COLORS[3] },
+    { y: B4, label: '과열', color: SEG_COLORS[4] },
   ];
 
   const data = {

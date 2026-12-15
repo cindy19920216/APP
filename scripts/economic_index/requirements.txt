@@ -1,3 +1,6 @@
 requests
 pandas
 numpy
+yfinance
+# update_weights.py(로컬 분기 실행)용
+scipy
