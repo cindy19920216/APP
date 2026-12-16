@@ -30,7 +30,7 @@ export default function MarketBoard({ onBack }) {
         <Section title="주요 지수"><Grid items={pick('indices', INDICES)} /></Section>
         <Section title="환율"><Grid items={pick('fx', FX)} /></Section>
         <Section title="원자재·코인"><Grid items={pick('commodities', COMMODITIES)} /></Section>
-        <div className="disclaimer">1분마다 자동 갱신 · 출처: 네이버 금융(지수·환율 실시간, 원자재 선물 10분 지연), Yahoo Finance(비트코인, 3개월 추이){mk.data?.updatedAt ? ` · ${new Date(mk.data.updatedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} 기준` : ''}</div>
+        <div className="disclaimer">1분마다 자동 갱신 · 출처: 네이버 금융(지수·환율 실시간, 원자재 선물 10분 지연), Yahoo Finance(비트코인, 지수·원자재 3개월 추이){mk.data?.updatedAt ? ` · ${new Date(mk.data.updatedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} 기준` : ''}</div>
       </div>
     </div>
   );

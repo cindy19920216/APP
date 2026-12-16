@@ -28,11 +28,21 @@ async function naverNow(url: string): Promise<{ price: number; chg: number } | n
   } catch { return null; }
 }
 
+// 네이버 일별 종가 (오래된 순). 환율은 Yahoo 일봉이 하루치만 오는 통화(위안)가 있어 추이선을 이걸로 그린다
+const NV_FX_HIST = (c: string) => `https://m.stock.naver.com/front-api/marketIndex/prices?category=exchange&reutersCode=${c}&page=1&pageSize=60`;
+async function naverHist(url: string): Promise<number[]> {
+  try {
+    const r = await fetch(url, { headers: H, next: { revalidate: 600 }, signal: AbortSignal.timeout(5000) });
+    const rows: { closePrice: string }[] = (await r.json())?.result ?? [];
+    return rows.map((x) => +String(x.closePrice).replace(/,/g, '')).filter((v) => isFinite(v) && v > 0).reverse();
+  } catch { return []; }
+}
+
 // 반환 값은 화면 단위 그대로 (엔화는 100엔당)
 async function quote(d: Def) {
   const m = d.mult ?? 1;
-  const [nv, q] = await Promise.all([d.nv ? naverNow(d.nv) : null, yahooQuote(d.symbol)]);
-  const series = (q?.series ?? []).map((v) => v * m);
+  const [nv, q, hist] = await Promise.all([d.nv ? naverNow(d.nv) : null, yahooQuote(d.symbol), d.hist ? naverHist(d.hist) : []]);
+  const series = hist.length >= 10 ? hist : (q?.series ?? []).map((v) => v * m);
   if (nv) {
     if (series.length) series[series.length - 1] = nv.price; // 추이선 끝을 현재가에 맞춘다
     return { price: nv.price, chg: nv.chg, series };
@@ -64,16 +74,16 @@ async function yahooQuote(symbol: string) {
 const fmt = (v: number, prefix = '') =>
   prefix + (v >= 1000 ? v.toLocaleString('ko-KR', { maximumFractionDigits: v >= 10000 ? 0 : 1 }) : v.toFixed(v >= 100 ? 1 : 2));
 
-type Def = { name: string; sub: string; symbol: string; nv?: string; mult?: number; prefix?: string };
+type Def = { name: string; sub: string; symbol: string; nv?: string; hist?: string; mult?: number; prefix?: string };
 const GROUPS: Record<string, Def[]> = {
   indices: [
     { name: 'KOSPI', sub: '코스피', symbol: '^KS11', nv: NV_IDX('KOSPI') }, { name: 'KOSDAQ', sub: '코스닥', symbol: '^KQ11', nv: NV_IDX('KOSDAQ') },
     { name: 'S&P 500', sub: '미국', symbol: '^GSPC', nv: NV_WORLD('.INX') }, { name: 'NASDAQ', sub: '미국', symbol: '^IXIC', nv: NV_WORLD('.IXIC') },
   ],
   fx: [
-    { name: 'USD/KRW', sub: '달러', symbol: 'USDKRW=X', nv: NV_MI('exchange', 'FX_USDKRW') },
-    { name: 'JPY/KRW', sub: '엔(100)', symbol: 'JPYKRW=X', mult: 100, nv: NV_MI('exchange', 'FX_JPYKRW') },
-    { name: 'CNY/KRW', sub: '위안', symbol: 'CNYKRW=X', nv: NV_MI('exchange', 'FX_CNYKRW') },
+    { name: 'USD/KRW', sub: '달러', symbol: 'USDKRW=X', nv: NV_MI('exchange', 'FX_USDKRW'), hist: NV_FX_HIST('FX_USDKRW') },
+    { name: 'JPY/KRW', sub: '엔(100)', symbol: 'JPYKRW=X', mult: 100, nv: NV_MI('exchange', 'FX_JPYKRW'), hist: NV_FX_HIST('FX_JPYKRW') },
+    { name: 'CNY/KRW', sub: '위안', symbol: 'CNYKRW=X', nv: NV_MI('exchange', 'FX_CNYKRW'), hist: NV_FX_HIST('FX_CNYKRW') },
   ],
   commodities: [
     { name: 'Gold', sub: '금', symbol: 'GC=F', prefix: '$', nv: NV_MI('metals', 'GCcv1') },
