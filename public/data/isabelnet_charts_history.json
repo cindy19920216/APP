@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-17",
+    "charts": [
+      {
+        "title": "Growth of $1 – S&P 500 Total Return vs. 10-Year UST Bonds vs. Inflation",
+        "titleKo": "1달러의 성장 – S&P 500 토탈 리턴 vs 10년물 미국 국채 vs 인플레이션",
+        "desc": "The Ibbotson chart puts U.S. large-cap stocks’ annualized return at 10.1% since 1926. But today’s investors start from a very different place: lower dividend yields and much higher valuations.",
+        "descKo": "입벗슨(Ibbotson) 차트에 따르면 1926년 이후 미국 대형주 연평균 수익률은 10.1%를 기록했다. 그러나 현재 투자자들의 출발점은 낮은 배당 수익률과 훨씬 높은 밸류에이션이라는 점에서 과거와 차이가 있다.",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.isabelnet.com/real-sp-500-market-doubles/",
+        "image": "/isabelnet-charts/2026-12-17/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Monthly Performance",
+        "titleKo": "S&P 500 월간 수익률",
+        "desc": "Since 1950, the S&P 500 has gained an average of 1.4% in December and finished higher in 72.4% of Decembers, the best odds of any month. History is on December’s side, even if this year’s market hasn’t felt very festive so far.",
+        "descKo": "1950년 이후 S&P 500은 12월에 평균 1.4% 상승했으며, 72.4%의 확률로 월간 상승 마감했다. 이는 1년 중 가장 높은 확률이다. 올해 시장 분위기가 다소 냉랭하더라도 역사적 통계는 12월 상승장에 힘을 실어주고 있다.",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-average-monthly-performance-and-how-often-each-month-is-higher/",
+        "image": "/isabelnet-charts/2026-12-17/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "CTAs Exposure to Equities",
+        "titleKo": "CTA의 주식 익스포저",
+        "desc": "Bearish CTA positioning persists across major U.S. equity indexes. Net shorts sit in the 4th percentile for the S&P 500 and Russell 2000, and the 7th percentile for the Nasdaq-100.",
+        "descKo": "주요 미국 주가 지수 전반에서 CTA(원자재 투자 자문사)의 약세 포지션이 지속되고 있다. 순매도 포지션은 S&P 500과 러셀 2000 지수에서 하위 4%, 나스닥 100 지수에서 하위 7% 수준을 기록 중이다.",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.isabelnet.com/ctas-exposure-to-equities-2/",
+        "image": "/isabelnet-charts/2026-12-17/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "U.S. Financial Conditions Index and Real U.S. GDP Growth Impulse from FCI",
+        "titleKo": "미국 금융여건지수(FCI)와 FCI로 본 실질 GDP 성장 모멘텀",
+        "desc": "U.S. financial conditions have tightened over the past three months as restrictive monetary policy and falling equities have weighed on markets. Goldman Sachs expects financial conditions to ease over the next 12 months.",
+        "descKo": "긴축적인 통화 정책과 주가 하락이 시장을 압박하며 지난 3개월간 미국의 금융 여건은 경색되었다. 골드만삭스는 향후 12개월 동안 금융 여건이 완화될 것으로 전망했다.",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.isabelnet.com/u-s-financial-conditions/",
+        "image": "/isabelnet-charts/2026-12-17/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Valuations – 12-Month Forward P/E Ranges (MSCI Regions)",
+        "titleKo": "밸류에이션 – 12개월 선행 주가수익비율(P/E) 범위 (MSCI 지역별)",
+        "desc": "Even after the recent pullback, U.S. and global stocks remain expensive. But with companies still beating expectations, investors may see that premium as the price of staying invested, not a warning sign.",
+        "descKo": "최근 주가 조정에도 불구하고 미국 및 글로벌 증시는 여전히 고평가 상태다. 그러나 기업들이 기대치를 상회하는 실적을 유지하고 있는 만큼, 투자자들은 이러한 프리미엄을 경고 신호가 아닌 시장에 머물기 위한 비용으로 해석할 수 있다.",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.isabelnet.com/valuation-12-month-forward-p-e-ranges-msci-regions/",
+        "image": "/isabelnet-charts/2026-12-17/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-16",
     "charts": [
       {
