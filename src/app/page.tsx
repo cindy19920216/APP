@@ -43,7 +43,7 @@ export default function Home() {
   // 강한 스타일: 코스피 스타일 포트폴리오 중 최근 1주 수익률 1위 (아래 줄은 평균 대비 초과수익)
   const sty = useApi('/api/styles?market=kospi');
   const best = (sty.data?.styles ?? []).filter((x: any) => x.available && x.ret?.['1w'] != null).sort((a: any, b: any) => b.ret['1w'] - a.ret['1w'])[0];
-  // 주목 테마: 종목 10개 이상 테마 중 최근 1주 수익률 1위 (네이버 테마, 소속 종목 단순 평균)
+  // 주목 테마: 종목 10개 이상 테마 중 최근 1주 수익률 1위 (네이버 테마, 소속 종목 수익률 중간값)
   const themes = useApi('/api/themes');
   const hot = themes.data?.hot;
   // 같은 주의 전체 평균(대상 종목 동일 비중)보다 얼마나 앞섰는지

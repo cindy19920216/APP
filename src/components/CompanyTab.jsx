@@ -122,7 +122,7 @@ function ThemeRankCard({ onTheme }) {
   const [all, setAll] = useState(false);
   const list = (r.data?.themes ?? []).filter((t) => t.count >= (r.data?.minMembers ?? 10) && t[p] != null).sort((a, b) => b[p] - a[p]);
   return (
-    <ChartCard title="테마 순위" info="네이버 금융 테마. 소속 종목 수익률의 단순 평균이에요 (종목 10개 이상 테마만)"
+    <ChartCard title="테마 순위" info="네이버 금융 테마. 소속 종목 수익률의 중간값이에요 (종목 10개 이상 테마만). 감자·병합으로 가격이 튄 종목은 계산에서 빼요"
       right={<Pills small items={TH_P} value={p} onChange={setP} />}>
       {r.loading && <div className="status">테마별 종목 시세를 모으고 있어요… (처음엔 30초 정도 걸려요)</div>}
       {!r.loading && !list.length && <Empty>테마 데이터를 불러오지 못했어요.</Empty>}
@@ -174,7 +174,7 @@ function ThemeDetail({ no, name, onBack, onPick }) {
                 </button>
               ))}
             </ChartCard>
-            <div className="disclaimer">테마 분류·종목: 네이버 금융. 테마 수익률은 소속 종목 단순 평균이에요.</div>
+            <div className="disclaimer">테마 분류·종목: 네이버 금융. 테마 수익률은 소속 종목 수익률의 중간값이에요.</div>
           </>
         )}
       </div>
