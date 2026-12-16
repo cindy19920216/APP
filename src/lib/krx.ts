@@ -57,6 +57,25 @@ export async function history(code: string, days = 760): Promise<[string, number
   return rows;
 }
 
+/** 종목 현재가 (네이버, 실시간). 실패하면 null */
+export async function liveQuote(code: string): Promise<{ close: number; chg: number; date: string } | null> {
+  try {
+    const r = await fetch(`https://m.stock.naver.com/api/stock/${code}/basic`, { headers: UA, cache: 'no-store', signal: AbortSignal.timeout(4000) });
+    const j = await r.json();
+    const close = +String(j.closePrice ?? '').replace(/,/g, ''), chg = +j.fluctuationsRatio, date = String(j.localTradedAt ?? '').slice(0, 10);
+    return close > 0 && isFinite(chg) && /^\d{4}-\d{2}-\d{2}$/.test(date) ? { close, chg, date } : null;
+  } catch { return null; }
+}
+
+/** 일봉 마지막 날을 현재가로 맞춘 사본 (같은 날이면 교체, 새 날이면 추가) */
+export function withLive(h: [string, number][], q: { close: number; date: string } | null): [string, number][] {
+  if (!q || !h.length) return h;
+  const out = [...h], lastD = out.at(-1)![0];
+  if (q.date === lastD) out[out.length - 1] = [lastD, q.close];
+  else if (q.date > lastD) out.push([q.date, q.close]);
+  return out;
+}
+
 export async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>, fallback: R): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let k = 0;

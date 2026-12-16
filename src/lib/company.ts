@@ -1,7 +1,7 @@
 // 서버 전용: 기업 탭 데이터. 종목 목록·시세(네이버), 분기 재무(DART 주요계정), 업종 동료.
 import { promises as fs } from 'fs';
 import path from 'path';
-import { cached, getIndustryMap, history, listStocks, pool, type Stock } from './krx';
+import { cached, getIndustryMap, history, listStocks, liveQuote, pool, withLive, type Stock } from './krx';
 import { corpCodes, dartKey } from './dart';
 import { MAPPING } from './estimates';
 import { cacheDir } from './cacheDir';
@@ -103,7 +103,7 @@ export async function getCompany(code: string) {
   const all = await getAllStocks();
   const me = all.find((s) => s.code === code);
   if (!me) return null;
-  const [hist, fin] = await Promise.all([
+  const [hist0, fin] = await Promise.all([
     cached(`company:hist:${code}`, () => history(code, 5 * 366 + 30)),
     getFinancials(code).catch(() => [] as QRow[]),
   ]);
@@ -112,7 +112,16 @@ export async function getCompany(code: string) {
   const indCap = sameInd.reduce((s, x) => s + x.cap, 0);
   const top = sameInd.slice(0, 10);
   if (!top.some((s) => s.code === code)) top.push(me);
-  const peerHist = await pool(top, 6, (s) => cached(`company:hist1y:${s.code}`, () => history(s.code, 400)), [] as [string, number][]);
+  // 현재가는 매번 네이버에서 새로 받는다 (종목 목록·일봉은 1시간 캐시라 장중엔 늦다)
+  const [peerHist0, lives] = await Promise.all([
+    pool(top, 6, (s) => cached(`company:hist1y:${s.code}`, () => history(s.code, 400)), [] as [string, number][]),
+    pool(top, 6, (s) => liveQuote(s.code), null),
+  ]);
+  const peerHist = peerHist0.map((h, i) => withLive(h, lives[i]));
+  const myLive = lives[top.findIndex((s) => s.code === code)] ?? null;
+  const hist = withLive(hist0, myLive);
+  const close = myLive?.close ?? me.close, chg = myLive?.chg ?? me.chg;
+  const cap = me.close ? Math.round((me.cap * close) / me.close) : me.cap;
   const retOver = (h: [string, number][], days: number) => {
     if (h.length < 2) return null;
     const last = h.at(-1)!, cut = new Date(new Date(last[0]).getTime() - days * 86400000).toISOString().slice(0, 10);
@@ -125,11 +134,11 @@ export async function getCompany(code: string) {
     return base ? (last[1] / base[1] - 1) * 100 : null;
   };
   const peers = top.map((s, i) => ({
-    code: s.code, name: s.name, cap: s.cap, chg: s.chg,
+    code: s.code, name: s.name, cap: s.cap, chg: lives[i]?.chg ?? s.chg,
     w1: retOver(peerHist[i], 7), m1: retOver(peerHist[i], 30), ytd: ytd(peerHist[i]), y1: retOver(peerHist[i], 365),
   }));
   return {
-    code, name: me.name, market: me.market, industry: me.industry, close: me.close, chg: me.chg, cap: me.cap,
+    code, name: me.name, market: me.market, industry: me.industry, close, chg, cap,
     shares: me.close ? (me.cap * 1e8) / me.close : null, // 현재 상장주식수 (시총 ÷ 종가)
     rank: me.industry ? sameInd.findIndex((s) => s.code === code) + 1 : null, indCount: sameInd.length, indCap,
     dates: hist.map(([d]) => d), closes: hist.map(([, c]) => c),

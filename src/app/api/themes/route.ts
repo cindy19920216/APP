@@ -1,5 +1,5 @@
-import { NextResponse } from 'next/server';
-import { getThemes } from '@/lib/themes';
+import { after, NextResponse } from 'next/server';
+import { getThemes, themesRefreshing } from '@/lib/themes';
 
 // 테마 목록: ?no=<테마번호> 이면 그 테마의 소속 종목까지, 없으면 목록(종목 제외)과 주목 테마
 export const dynamic = 'force-dynamic';
@@ -10,6 +10,9 @@ export async function GET(req: Request) {
   const no = new URL(req.url).searchParams.get('no');
   try {
     const t = await getThemes();
+    // 백그라운드 갱신이 시작됐으면 응답을 보낸 뒤에도 끝까지 돌게 붙잡아 둔다
+    const pending = themesRefreshing();
+    if (pending) after(() => pending.catch(() => {}));
     if (no) {
       const one = t.themes.find((x) => String(x.no) === no);
       return one ? NextResponse.json(one) : NextResponse.json({ error: 'not found' }, { status: 404 });

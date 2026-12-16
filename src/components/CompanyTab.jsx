@@ -117,7 +117,7 @@ function Landing({ onPick, onTheme, recent, clearRecent }) {
 const TH_P = [['d1', '1일'], ['w1', '1주'], ['m1', '1개월']];
 
 function ThemeRankCard({ onTheme }) {
-  const r = useApi('/api/themes');
+  const r = useApi('/api/themes', 120000);
   const [p, setP] = useState('w1');
   const [all, setAll] = useState(false);
   const list = (r.data?.themes ?? []).filter((t) => t.count >= (r.data?.minMembers ?? 10) && t[p] != null).sort((a, b) => b[p] - a[p]);
@@ -139,7 +139,7 @@ function ThemeRankCard({ onTheme }) {
 }
 
 function ThemeDetail({ no, name, onBack, onPick }) {
-  const r = useApi(`/api/themes?no=${no}`);
+  const r = useApi(`/api/themes?no=${no}`, 120000);
   const [k, setK] = useState('d1');
   const t = r.data;
   const key = k === 'd1' ? 'chg' : k;
@@ -447,7 +447,7 @@ function ExportView({ c }) {
 
 // ── 상세 ──
 function Detail({ code, onBack, onPick }) {
-  const r = useApi(`/api/company?code=${code}`);
+  const r = useApi(`/api/company?code=${code}`, 60000);
   const [view, setView] = useState('overview');
   const c = r.data;
   if (r.loading) return <div><Back onBack={onBack} title="" /><div className="status">기업 정보를 불러오고 있어요… (처음엔 몇 초 걸려요)</div></div>;
