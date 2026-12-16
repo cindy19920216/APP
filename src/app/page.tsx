@@ -38,7 +38,7 @@ export default function Home() {
   useBackLayer(tab !== 'home', () => setTab('home'), 0);
   const [marketView, setMarketView] = useState('earn'); // 시장 탭을 어느 세부 화면으로 열지 ('탭:화면' 형식의 go로 지정)
   // KOSPI 기상도: 코스피 일봉으로 오늘의 시장 날씨
-  const kospi = useApi('/api/index-history?market=kospi');
+  const kospi = useApi('/api/index-history?market=kospi', 60000);
   const wx = kospiWeather(kospi.data?.closes);
   // 강한 스타일: 코스피 스타일 포트폴리오 중 최근 1주 수익률 1위 (아래 줄은 평균 대비 초과수익)
   const sty = useApi('/api/styles?market=kospi');

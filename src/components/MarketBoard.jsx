@@ -19,7 +19,7 @@ const Grid = ({ items }) => (
 );
 
 export default function MarketBoard({ onBack }) {
-  const mk = useApi('/api/market');
+  const mk = useApi('/api/market', 60000);
   const live = !!mk.data;
   const pick = (k, sample) => (mk.data?.[k]?.length ? mk.data[k] : sample);
   return (

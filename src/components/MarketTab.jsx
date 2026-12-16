@@ -692,7 +692,7 @@ function CapTopCard({ market, name, onPick }) {
 export default function MarketTab({ initialView = 'earn', onPick }) {
   const [market, setMarket] = useState('kospi');
   const [view, setView] = useState(initialView);
-  const h = useApi(`/api/index-history?market=${market}`);
+  const h = useApi(`/api/index-history?market=${market}`, 60000);
   const d = useDerived(h.data);
   const name = market === 'kospi' ? '코스피' : '코스닥';
   const loaded = d && h.data?.market === market;

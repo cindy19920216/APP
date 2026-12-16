@@ -13,7 +13,25 @@ async function getJson(url: string) {
   return (await res.json())?.chart?.result?.[0];
 }
 
+// 코스피·코스닥 현재가는 네이버(실시간). Yahoo 국내 지수는 약 20분 늦다
+const NAVER_IDX: Record<string, string> = { '^KS11': 'KOSPI', '^KQ11': 'KOSDAQ' };
+async function naverNow(code: string): Promise<{ price: number; chg: number } | null> {
+  try {
+    const r = await fetch(`https://m.stock.naver.com/api/index/${code}/basic`, { headers: H, cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    const j = await r.json();
+    const price = +String(j.closePrice).replace(/,/g, ''), chg = +j.fluctuationsRatio;
+    return isFinite(price) && price > 0 && isFinite(chg) ? { price, chg } : null;
+  } catch { return null; }
+}
+
 async function quote(symbol: string) {
+  const nv = NAVER_IDX[symbol] ? await naverNow(NAVER_IDX[symbol]) : null;
+  const q = await yahooQuote(symbol);
+  if (nv) return { price: nv.price, chg: nv.chg, series: q?.series ?? [] };
+  return q;
+}
+
+async function yahooQuote(symbol: string) {
   try {
     const [hr, daily] = await Promise.all([
       getJson(`${YH}${encodeURIComponent(symbol)}?interval=60m&range=5d`),
