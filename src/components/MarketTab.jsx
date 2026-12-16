@@ -746,7 +746,7 @@ export default function MarketTab({ initialView = 'earn', onPick }) {
       {view === 'breadth' && (loaded ? <BreadthView market={market} d={d} name={name} /> : !h.loading && <ChartCard title="종목 체력"><Empty /></ChartCard>)}
       {view === 'sector' && <SectorView key={market} market={market} name={name} />}
       {view === 'style' && <StyleView key={market} market={market} name={name} />}
-      <div className="disclaimer">시세 출처: Yahoo Finance(지수), 네이버 금융(종목). 투자 판단의 참고 자료이며 투자 권유가 아니에요.</div>
+      <div className="disclaimer">시세 출처: 네이버 금융(현재 지수·최근 60일), Yahoo Finance(과거 지수). 투자 판단의 참고 자료이며 투자 권유가 아니에요.</div>
     </div>
   );
 }

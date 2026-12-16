@@ -7,35 +7,44 @@ export const dynamic = 'force-dynamic';
 const YH = 'https://query1.finance.yahoo.com/v8/finance/chart/';
 const H = { 'User-Agent': 'Mozilla/5.0' };
 
-async function getJson(url: string) {
-  const res = await fetch(url, { headers: H, next: { revalidate: 60 } });
+async function getJson(url: string, revalidate: number) {
+  const res = await fetch(url, { headers: H, next: { revalidate } });
   if (!res.ok) throw new Error(String(res.status));
   return (await res.json())?.chart?.result?.[0];
 }
 
-// 코스피·코스닥 현재가는 네이버(실시간). Yahoo 국내 지수는 약 20분 늦다
-const NAVER_IDX: Record<string, string> = { '^KS11': 'KOSPI', '^KQ11': 'KOSDAQ' };
-async function naverNow(code: string): Promise<{ price: number; chg: number } | null> {
+// 현재가·등락률은 네이버가 있으면 네이버(국내·미국 지수와 환율은 실시간, 원자재 선물은 거래소 규정상 10분 지연)를 쓴다.
+// Yahoo는 국내 지수가 약 20분 늦고, 원/달러는 서울 외환시장 기준이 아니다. 3개월 추이선은 Yahoo 일봉.
+const NV_IDX = (c: string) => `https://m.stock.naver.com/api/index/${c}/basic`;
+const NV_WORLD = (c: string) => `https://api.stock.naver.com/index/${c}/basic`;
+const NV_MI = (cat: string, c: string) => `https://m.stock.naver.com/front-api/marketIndex/productDetail?category=${cat}&reutersCode=${c}`;
+async function naverNow(url: string): Promise<{ price: number; chg: number } | null> {
   try {
-    const r = await fetch(`https://m.stock.naver.com/api/index/${code}/basic`, { headers: H, cache: 'no-store', signal: AbortSignal.timeout(5000) });
-    const j = await r.json();
+    const r = await fetch(url, { headers: H, cache: 'no-store', signal: AbortSignal.timeout(5000) });
+    const raw = await r.json();
+    const j = raw?.result ?? raw;
     const price = +String(j.closePrice).replace(/,/g, ''), chg = +j.fluctuationsRatio;
     return isFinite(price) && price > 0 && isFinite(chg) ? { price, chg } : null;
   } catch { return null; }
 }
 
-async function quote(symbol: string) {
-  const nv = NAVER_IDX[symbol] ? await naverNow(NAVER_IDX[symbol]) : null;
-  const q = await yahooQuote(symbol);
-  if (nv) return { price: nv.price, chg: nv.chg, series: q?.series ?? [] };
-  return q;
+// 반환 값은 화면 단위 그대로 (엔화는 100엔당)
+async function quote(d: Def) {
+  const m = d.mult ?? 1;
+  const [nv, q] = await Promise.all([d.nv ? naverNow(d.nv) : null, yahooQuote(d.symbol)]);
+  const series = (q?.series ?? []).map((v) => v * m);
+  if (nv) {
+    if (series.length) series[series.length - 1] = nv.price; // 추이선 끝을 현재가에 맞춘다
+    return { price: nv.price, chg: nv.chg, series };
+  }
+  return q ? { price: q.price * m, chg: q.chg, series } : null;
 }
 
 async function yahooQuote(symbol: string) {
   try {
     const [hr, daily] = await Promise.all([
-      getJson(`${YH}${encodeURIComponent(symbol)}?interval=60m&range=5d`),
-      getJson(`${YH}${encodeURIComponent(symbol)}?interval=1d&range=3mo`),
+      getJson(`${YH}${encodeURIComponent(symbol)}?interval=60m&range=5d`, 30),
+      getJson(`${YH}${encodeURIComponent(symbol)}?interval=1d&range=3mo`, 600),
     ]);
     const price = hr?.meta?.regularMarketPrice;
     if (typeof price !== 'number') return null;
@@ -55,35 +64,36 @@ async function yahooQuote(symbol: string) {
 const fmt = (v: number, prefix = '') =>
   prefix + (v >= 1000 ? v.toLocaleString('ko-KR', { maximumFractionDigits: v >= 10000 ? 0 : 1 }) : v.toFixed(v >= 100 ? 1 : 2));
 
-type Def = { name: string; sub: string; symbol: string; mult?: number; prefix?: string };
+type Def = { name: string; sub: string; symbol: string; nv?: string; mult?: number; prefix?: string };
 const GROUPS: Record<string, Def[]> = {
   indices: [
-    { name: 'KOSPI', sub: '코스피', symbol: '^KS11' }, { name: 'KOSDAQ', sub: '코스닥', symbol: '^KQ11' },
-    { name: 'S&P 500', sub: '미국', symbol: '^GSPC' }, { name: 'NASDAQ', sub: '미국', symbol: '^IXIC' },
+    { name: 'KOSPI', sub: '코스피', symbol: '^KS11', nv: NV_IDX('KOSPI') }, { name: 'KOSDAQ', sub: '코스닥', symbol: '^KQ11', nv: NV_IDX('KOSDAQ') },
+    { name: 'S&P 500', sub: '미국', symbol: '^GSPC', nv: NV_WORLD('.INX') }, { name: 'NASDAQ', sub: '미국', symbol: '^IXIC', nv: NV_WORLD('.IXIC') },
   ],
   fx: [
-    { name: 'USD/KRW', sub: '달러', symbol: 'USDKRW=X' }, { name: 'JPY/KRW', sub: '엔(100)', symbol: 'JPYKRW=X', mult: 100 },
-    { name: 'CNY/KRW', sub: '위안', symbol: 'CNYKRW=X' },
+    { name: 'USD/KRW', sub: '달러', symbol: 'USDKRW=X', nv: NV_MI('exchange', 'FX_USDKRW') },
+    { name: 'JPY/KRW', sub: '엔(100)', symbol: 'JPYKRW=X', mult: 100, nv: NV_MI('exchange', 'FX_JPYKRW') },
+    { name: 'CNY/KRW', sub: '위안', symbol: 'CNYKRW=X', nv: NV_MI('exchange', 'FX_CNYKRW') },
   ],
   commodities: [
-    { name: 'Gold', sub: '금', symbol: 'GC=F', prefix: '$' }, { name: 'WTI', sub: '원유', symbol: 'CL=F', prefix: '$' },
-    { name: 'Silver', sub: '은', symbol: 'SI=F', prefix: '$' }, { name: 'Bitcoin', sub: '비트코인', symbol: 'BTC-USD', prefix: '$' },
+    { name: 'Gold', sub: '금', symbol: 'GC=F', prefix: '$', nv: NV_MI('metals', 'GCcv1') },
+    { name: 'WTI', sub: '원유', symbol: 'CL=F', prefix: '$', nv: NV_MI('energy', 'CLcv1') },
+    { name: 'Silver', sub: '은', symbol: 'SI=F', prefix: '$', nv: NV_MI('metals', 'SIcv1') }, { name: 'Bitcoin', sub: '비트코인', symbol: 'BTC-USD', prefix: '$' },
   ],
 };
 
 export async function GET() {
   const out: Record<string, unknown[]> = {};
   let ok = 0;
-  for (const [g, defs] of Object.entries(GROUPS)) {
+  await Promise.all(Object.entries(GROUPS).map(async ([g, defs]) => {
     const rows = await Promise.all(defs.map(async (d) => {
-      const q = await quote(d.symbol);
+      const q = await quote(d);
       if (!q) return null;
       ok++;
-      const m = d.mult ?? 1;
-      return { name: d.name, sub: d.sub, value: fmt(q.price * m, d.prefix), chg: +q.chg.toFixed(2), series: q.series.map((v) => v * m) };
+      return { name: d.name, sub: d.sub, value: fmt(q.price, d.prefix), chg: +q.chg.toFixed(2), series: q.series };
     }));
     out[g] = rows.filter(Boolean) as unknown[];
-  }
+  }));
   if (!ok) return NextResponse.json({ error: 'upstream unavailable' }, { status: 502 });
   return NextResponse.json({ ...out, updatedAt: new Date().toISOString() });
 }
