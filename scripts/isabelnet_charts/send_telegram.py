@@ -3,10 +3,14 @@
 public/data/isabelnet_charts_history.json의 최신 페이지(history[0], 오늘의 차트 5개)를
 텔레그램 봇으로 전송한다(이미지 1장 + 한글 캡션 1개 메시지, 총 5개 메시지).
 
-"ISABELNET 오늘의 차트 번역+PDF 알림" 스케줄 작업에서 PDF/푸시 알림과 별도로 호출된다.
 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 환경변수가 없으면 아무 것도 하지 않고
-조용히 종료한다(에러 없이) — 텔레그램 연동은 선택 사항이라 필수 값이 비어 있어도
-PDF/푸시 알림 쪽은 그대로 진행되어야 하기 때문.
+조용히 종료한다(에러 없이).
+
+중복 방지: 이 history[0]의 runDate를 이미 성공적으로 보낸 적이 있으면(LAST_SENT_PATH에
+기록) 다시 보내지 않고 조용히 건너뛴다. 호출하는 쪽(스케줄 작업 프롬프트)은 "오늘 날짜와
+가까운가"만 보고 이 스크립트를 부르므로, 실제 중복 여부 판단은 여기서 최종적으로 한다
+— 예: 수동으로 미리 한 번 보낸 runDate를 다음날 아침 스케줄이 다시 집어 재전송하는 사고를
+막기 위함(2026-12-17에 실제로 겪은 문제).
 """
 import html
 import json
@@ -15,6 +19,7 @@ import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CIRCLED = ['①', '②', '③', '④', '⑤']
+LAST_SENT_PATH = os.path.expanduser('~/.cache/isabelnet_charts_last_sent_rundate')
 
 
 def main():
@@ -35,6 +40,13 @@ def main():
         print('history 배열이 비어있음 — 조용히 종료')
         return 0
     entry = data[0]
+
+    last_sent = None
+    if os.path.exists(LAST_SENT_PATH):
+        last_sent = open(LAST_SENT_PATH, encoding='utf-8').read().strip()
+    if last_sent == entry['runDate']:
+        print(f"이미 보낸 runDate(={entry['runDate']})라 건너뜀 — 중복 전송 아님")
+        return 0
 
     ok_count = 0
     for i, c in enumerate(entry['charts']):
@@ -61,6 +73,10 @@ def main():
             ok_count += 1
 
     print(f'텔레그램 전송 완료: {ok_count}/{len(entry["charts"])}건, runDate={entry["runDate"]}')
+    if ok_count > 0:
+        os.makedirs(os.path.dirname(LAST_SENT_PATH), exist_ok=True)
+        with open(LAST_SENT_PATH, 'w', encoding='utf-8') as f:
+            f.write(entry['runDate'])
     return 0 if ok_count > 0 else 1
 
 
