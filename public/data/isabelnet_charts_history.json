@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-18",
+    "charts": [
+      {
+        "title": "2027 EPS Scenario and S&P 500 Forward P/E Multiple",
+        "titleKo": "2027년 EPS 시나리오와 S&P 500 선행 주가수익비율(P/E)",
+        "desc": "The S&P 500 trades at 16.3 times 2027 consensus earnings, well below its 10-year average forward multiple of 19.1. Investors are more cautious on 2027 than analysts, but the market still isn’t pricing in a turn in the capex cycle.",
+        "descKo": "S&P 500 지수의 2027년 컨센서스 이익 대비 밸류에이션은 16.3배로, 10년 평균 선행 멀티플인 19.1배를 크게 하회한다. 투자자들은 애널리스트보다 2027년 전망을 보수적으로 보고 있으나, 시장은 아직 설비투자(Capex) 사이클의 전환을 가격에 반영하지 않고 있다.",
+        "date": "2026-12-17",
+        "sourceUrl": "https://www.isabelnet.com/possible-scenarios-for-the-sp-500/",
+        "image": "/isabelnet-charts/2026-12-18/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Median S&P 500 Path over the Next Year After Fed Rate Hikes vs. Rate Cuts",
+        "titleKo": "미 연준 금리 인상기 vs 인하기 이후 1년간 S&P 500 지수 추이",
+        "desc": "Since 1994, U.S. stocks have performed better in the year after Fed rate hikes than after cuts, averaging 11.5% gains and ending higher 86.3% of the time. That’s a tailwind for bulls.",
+        "descKo": "1994년 이후 미국 주식 시장은 금리 인하 이후보다 금리 인상 이후 1년간 더 나은 성과를 보였으며, 평균 11.5%의 수익률과 86.3%의 상승 확률을 기록했다. 이는 강세론자들에게 우호적인 요인이다.",
+        "date": "2026-12-17",
+        "sourceUrl": "https://www.isabelnet.com/every-fed-tightening-cycle-has-preceded-a-slowdown-in-the-ism-manufacturing-index/",
+        "image": "/isabelnet-charts/2026-12-18/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Price Target for 2027",
+        "titleKo": "2027년 S&P 500 목표 주가",
+        "desc": "BCA U.S. Equity strategists expect the S&P 500 to reach 8,100 by the end of 2027, with EPS at $400. They also expect valuations to recover after falling more than fundamentals warranted.",
+        "descKo": "BCA 리서치의 미국 주식 전략가들은 2027년 말 S&P 500 지수가 8,100포인트, 주당순이익(EPS)은 400달러에 이를 것으로 전망한다. 또한 펀더멘털 대비 과도하게 하락했던 밸류에이션이 회복될 것으로 예상한다.",
+        "date": "2026-12-17",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-bottom-up-target-price/",
+        "image": "/isabelnet-charts/2026-12-18/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Equity Sector Flows",
+        "titleKo": "주식 섹터별 자금 흐름",
+        "desc": "Tech has been a magnet for investors over the past year, driven by AI enthusiasm, surging chip stocks and strong earnings forecasts. Even the latest sell-off hasn’t cooled the rush.",
+        "descKo": "지난 1년간 기술주는 AI에 대한 열기, 반도체 주가 급등, 견조한 실적 전망에 힘입어 투자자들을 끌어모았다. 최근의 매도세조차 이러한 투자 열기를 식히지 못했다.",
+        "date": "2026-12-17",
+        "sourceUrl": "https://www.isabelnet.com/annual-equity-flows/",
+        "image": "/isabelnet-charts/2026-12-18/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "U.S. Citi Economic Surprise Index vs. Discretionary Investor Equity Positioning",
+        "titleKo": "미국 씨티 경제 서프라이즈 지수와 재량적 투자자의 주식 포지셔닝",
+        "desc": "Discretionary equity positioning is near its lows, but keeping it there may take a weaker U.S. economy. So far, the data aren’t pointing that way.",
+        "descKo": "재량적 주식 포지셔닝은 저점 수준에 머물러 있으나, 이를 유지하기 위해서는 미국 경제의 둔화가 필요하다. 현재까지의 데이터는 그러한 방향을 가리키지 않고 있다.",
+        "date": "2026-12-17",
+        "sourceUrl": "https://www.isabelnet.com/citi-economic-surprise-indexes/",
+        "image": "/isabelnet-charts/2026-12-18/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-17",
     "charts": [
       {
