@@ -1,5 +1,60 @@
 [
   {
+    "runDate": "2026-12-19",
+    "charts": [
+      {
+        "title": "Annualized S&P 500 Total Return",
+        "titleKo": "S&P 500 연율화 총수익률",
+        "desc": "Valuations were a powerful tailwind for the S&P 500 from 2010 to 2025, adding 4.2 percentage points a year to returns. In the 1926–2009 period, the boost was just 0.7 points.ZeroratesandQEhelpeddrivethedifference.",
+        "descKo": "2010년부터 2025년까지 밸류에이션은 S&P 500 지수의 강력한 상승 동력으로 작용하며 연간 수익률을 4.2%포인트 끌어올렸다. 1926년부터 2009년까지의 상승 기여도가 0.7%포인트에 그쳤던 것과 대조적이며, 제로 금리와 양적 완화가 이러한 차이를 만든 원인이다.",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.isabelnet.com/10-year-annualized-real-sp-500-total-return/",
+        "image": "/isabelnet-charts/2026-12-19/1.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "S&P 500 Returns in December: 2026 vs. Average",
+        "titleKo": "12월 S&P 500 수익률: 2026년 vs. 평균",
+        "desc": "As the holidays approach, buyers often return to the market, helping stocks finish the year on a stronger note. Since 1950, U.S. stocks have gained an average of 1.4% from December 15 through year-end.",
+        "descKo": "연말 연휴가 다가오면 매수세가 시장에 유입되어 주가가 강세로 한 해를 마무리하는 경향이 있다. 1950년 이후 미국 주식 시장은 12월 15일부터 연말까지 평균 1.4%의 상승률을 기록했다.",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.isabelnet.com/sp-500-returns-during-the-santa-claus-rally/",
+        "image": "/isabelnet-charts/2026-12-19/2.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Fear & Greed Index – Investor Sentiment",
+        "titleKo": "공포와 탐욕 지수(Fear & Greed Index) – 투자 심리",
+        "desc": "At 31, the Fear & Greed Index points to fear, not panic. Better headlines could give U.S. stocks room to climb.",
+        "descKo": "공포와 탐욕 지수가 31을 기록하며 공포 구간을 가리키고 있으나 패닉 상태는 아니다. 긍정적인 뉴스 흐름이 이어진다면 미국 주식 시장은 추가 상승 여력을 확보할 수 있다.",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.isabelnet.com/fear-greed-index-investor-sentiment/",
+        "image": "/isabelnet-charts/2026-12-19/3.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "NAAIM Exposure Index – Investor Sentiment​",
+        "titleKo": "NAAIM 익스포저 지수 – 투자 심리",
+        "desc": "Active managers have slashed U.S. equity exposure, pushing the NAAIM Exposure Index to 47.13, its lowest reading of the year, as caution deepens. The National Association of Active Investment Managers Exposure Index tracks the two-week average of U.S. equity exposure reported by NAAIM members.",
+        "descKo": "시장 경계감이 고조되면서 액티브 매니저들이 미국 주식 비중을 대폭 축소함에 따라, NAAIM 익스포저 지수가 올해 최저치인 47.13으로 하락했다. 전미 액티브 투자매니저협회(NAAIM) 익스포저 지수는 회원사들이 보고한 미국 주식 보유 비중의 2주 평균치를 추적한다.",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.isabelnet.com/investor-sentiment-naaim-exposure-index-and-sp-500/",
+        "image": "/isabelnet-charts/2026-12-19/4.png",
+        "credit": "Source: ISABELNET"
+      },
+      {
+        "title": "Valuations – S&P 500 NTM P/E",
+        "titleKo": "밸류에이션 – S&P 500 선행 주가수익비율(NTM P/E)",
+        "desc": "At 15 times forward earnings, the equal-weight S&P 500 still trades below the benchmark’s 17 times. But the gap has narrowed sharply in recent months.",
+        "descKo": "동일 가중(Equal-weight) S&P 500 지수의 선행 주가수익비율은 15배로, 벤치마크 지수의 17배를 여전히 밑돌고 있다. 다만 최근 몇 달 사이 그 격차는 크게 줄어들었다.",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.isabelnet.com/valuation-sp-500-ntm-p-e/",
+        "image": "/isabelnet-charts/2026-12-19/5.png",
+        "credit": "Source: ISABELNET"
+      }
+    ]
+  },
+  {
     "runDate": "2026-12-18",
     "charts": [
       {
